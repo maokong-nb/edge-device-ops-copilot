@@ -1,4 +1,6 @@
-# 三分钟面试演示
+# 底层证据引擎 · 三分钟演示
+
+完整工单支持报修、追问、审批、退回、复测和签收。[打开公开工作台](https://edgeops-maokong-incident-room.maokong21.chatgpt.site/) · [Agent 与 FDE 面试路径](interview.md)
 
 打开根目录 `demo.html`。这是从本仓库诊断引擎导出的十个真实运行回包，支持切换采样指标、展开判据并下载 JSON。后台模式可查询任意样例设备和报修时刻。
 

@@ -4,7 +4,10 @@ const params=new URLSearchParams(location.search);
 const namespace="edgeops-desk-v1-"+(serverMode?"service":"browser");
 const root=document.getElementById("workspace");
 let key=Object.hasOwn(pack.scenes,params.get("case"))?params.get("case"):"firmware", scene=pack.scenes[key], ticket;
-let tab=["audit","fit"].includes(location.hash.slice(1))?location.hash.slice(1):"desk";
+const requestedTab=location.hash.slice(1);
+let tab=["desk","audit","fit","replay"].includes(requestedTab)?requestedTab:(params.has("case")?"desk":"replay");
+let checkpoint=pack.recording.steps.findIndex(x=>x.phase==="failed")+1;
+if(tab==="replay"&&!params.has("case")){key="dual";scene=pack.scenes.dual;}
 let working=false, preset="partial", selectedPlan="", draftBatch=null, noticeTimer, showCompare=false;
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -21,7 +24,7 @@ async function api(path,method="GET",body){
  const v=await r.json();if(!r.ok) throw new DeskError(v.error||"工单服务未响应",r.status);return v;
 }
 function storedId(){return localGet(namespace+"-active-"+key);}
-async function loadTicket(fresh=false){
+async function loadTicket(fresh=false,point=null){
  const old=storedId();
  if(old&&!fresh){
    if(serverMode){
@@ -31,11 +34,12 @@ async function loadTicket(fresh=false){
      if(text){const s=JSON.parse(text);if(s.schema===1&&s.scene===key)return s;}
    }
  }
- const s=serverMode?await api("/api/workorders","POST",{scene:key}):newTicket(scene,id());
+ const input=point===null?{scene:key}:{scene:key,checkpoint:point};
+ const s=serverMode?await api("/api/workorders","POST",input):(point===null?newTicket(scene,id()):replayTo(scene,pack.recording,point,id()));
  localPut(namespace+"-active-"+key,s.id);if(!serverMode)localPut(namespace+"-"+s.id,JSON.stringify(s));return s;
 }
-async function choose(k,fresh=false){
- key=k;scene=pack.scenes[k];showCompare=false;preset="partial";selectedPlan="";draftBatch=null;ticket=await loadTicket(fresh);render();
+async function choose(k,fresh=false,point=null){
+ key=k;scene=pack.scenes[k];showCompare=false;preset="partial";selectedPlan="";draftBatch=null;ticket=await loadTicket(fresh,point);render();
 }
 async function act(action,body={}){
  const cmd={id:id(),revision:ticket.revision,action,body};
@@ -53,11 +57,24 @@ async function act(action,body={}){
 }
 function caseQueue(){return Object.values(pack.scenes).map(s=>'<button class="ticket" data-scene="'+s.key+'" aria-pressed="'+(key===s.key)+'"><strong>'+esc(s.device)+' · '+esc(s.site)+'</strong><small>'+esc(s.focus)+'</small></button>').join("");}
 function render(){
+ if(location.protocol!=="file:"){
+   const path=new URL(location.href);path.searchParams.set("case",key);path.hash=tab;
+   if(path.href!==location.href)history.replaceState(null,"",path);
+ }
  $("mode").textContent=serverMode?"本地 API · SQLite":"浏览器演练 · 合成数据";
  $("queue").innerHTML=caseQueue();
  document.querySelectorAll("[data-tab]").forEach(el=>el.setAttribute("aria-current",el.dataset.tab===tab?"page":"false"));
- root.innerHTML=tab==="fit"?roleView():tab==="audit"?auditView():deskView();
+ root.innerHTML=tab==="replay"?replayView():tab==="fit"?roleView():tab==="audit"?auditView():deskView();
  if(tab==="desk"){drawChart();if($("preset"))renderFields();}
+}
+function replayView(){
+ const record=pack.recording,c=pack.scenes[record.scene], s=replayTo(c,record,checkpoint,record.ticket);
+ const current=checkpoint?record.steps[checkpoint-1]:null;
+ const cards=record.attempts.map((a,i)=>{
+   const e=a.windows.map(w=>w.metrics.exposure_ms).join("、");
+   return '<article class="outcome '+(a.pass?'yes':'no')+'"><p class="over">第 '+(i+1)+' 次复测 / '+(a.pass?'两项恢复':'仅队列恢复')+'</p><div class="spread"><strong>'+a.business.seen+'<small> / '+a.business.total+'</small></strong><b>'+(a.pass?'可签收':'退回')+'</b></div><p>曝光 '+e+' ms · 验收要求低于 30 ms</p></article>';
+ }).join("");
+ return '<section class="hero replayhero"><p class="over">GZ-08 / 二层转角 / 现场验收回放</p><h2>同样检出 19/20，为什么第一次被退回？</h2><p class="sub">值班员同时发现拖影和掉帧。两次回执都超过 90% 的业务门槛，曝光读数决定工单能否签收。</p></section><div class="outcomes">'+cards+'</div><section class="card"><div class="spread"><div><p class="over">已验收工单 / '+record.steps.length+' 个事件</p><h3>接手任意一步，试你的判断</h3></div><span class="pill">'+esc(phases[s.phase])+'</span></div><div class="scrub"><label for="checkpoint">回放进度</label><input id="checkpoint" type="range" min="0" max="'+record.steps.length+'" value="'+checkpoint+'"><output>R'+checkpoint+' / '+record.steps.length+'</output></div><p><b>'+esc(current?.note||"现场提交报修")+'</b></p><p class="muteline">'+(s.attempts.length?'本次已登记 '+s.attempts.length+' 份回执。最近一次 '+s.attempts.at(-1).business.rate+'%，'+(s.attempts.at(-1).pass?'全部门槛通过。':'退回项为 '+s.attempts.at(-1).gates.filter(g=>!g.pass).map(g=>esc(g.title)).join("、")+"。"):'本次工单尚未登记现场复测。')+'</p><div class="buttons">'+btn("从这一步接手","fork")+btn("上一步","prev","quiet")+btn("下一步","next","quiet")+'</div></section><div class="card"><div class="spread"><div><h3>Agent 岗可以从问诊开始</h3><p class="sub">换一台刚升级固件的摄像头，问助手为什么只有一条有效采样。</p></div>'+btn("从头调查","fresh-firmware","secondary")+'</div></div>';
 }
 function hero(){
  const stage=({reported:0,waiting:0,diagnosed:1,draft:1,approved:2,failed:2,ready:3,closed:3})[ticket.phase];
@@ -136,8 +153,13 @@ async function handle(el){
  if(el.dataset.tab){tab=el.dataset.tab;render();return;}
  if(el.dataset.scene){tab="desk";await choose(el.dataset.scene);return;}
  if(el.dataset.q){await act("ask",{text:el.dataset.q});return;}
- if(el.id==="new"){await choose(key,true);tab="desk";render();return;}
+ if(el.id==="new"){tab="desk";await choose(key,true);return;}
  const action=el.dataset.do;if(!action)return;
+ if(action==="prev"||action==="next"){
+   checkpoint=Math.max(0,Math.min(pack.recording.steps.length,checkpoint+(action==="prev"?-1:1)));render();return;
+ }
+ if(action==="fork"){tab="desk";await choose("dual",true,checkpoint);note("已创建独立演练工单。");return;}
+ if(action==="fresh-firmware"){tab="desk";await choose("firmware",true);return;}
  if(action==="compare"){showCompare=!showCompare;render();return;}
  if(action.startsWith("show-")){tab="desk";await choose(action.slice(5));return;}
  if(action==="audit"){tab="audit";render();return;}
@@ -151,7 +173,7 @@ async function handle(el){
 async function run(fn){if(working)return;working=true;try{await fn();}catch(e){note(e.message||String(e));}finally{working=false;}}
 document.addEventListener("click",e=>{const el=e.target.closest("button");if(el&&!el.closest("form"))run(()=>handle(el));});
 document.addEventListener("submit",e=>{if(e.target.id==="query"){e.preventDefault();const q=$("asktext").value.trim();if(q)run(()=>act("ask",{text:q}));}});
-document.addEventListener("change",e=>{if(e.target.id==="preset"){preset=e.target.value;draftBatch=presetBatch(ticket,scene,preset);renderFields();}});
+document.addEventListener("change",e=>{if(e.target.id==="checkpoint"){checkpoint=Number(e.target.value);render();return;}if(e.target.id==="preset"){preset=e.target.value;draftBatch=presetBatch(ticket,scene,preset);renderFields();}});
 document.addEventListener("input",e=>{const el=e.target;if(!el.classList.contains("measure"))return;const w=draftBatch.windows[Number(el.dataset.w)],k=el.dataset.f;
  if(k==="seen"||k==="total")w[k]=el.value===""?null:Number(el.value);else if(el.value==="")delete w.metrics[k];else w.metrics[k]=Number(el.value);});
 window.addEventListener("storage",e=>{if(!working&&ticket&&!serverMode&&e.key===namespace+"-"+ticket.id&&e.newValue){ticket=JSON.parse(e.newValue);draftBatch=null;render();}});

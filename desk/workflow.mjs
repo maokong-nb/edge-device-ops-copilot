@@ -218,9 +218,19 @@ export function transition(current,command,scene,resolved=null) {
   s.revision++;s.audit.push({rev:s.revision,action,from:before,to:s.phase,note,refs});
   s.requests.push({id:command.id,fingerprint});return s;
 }
+export function replayTo(scene,recording,count,id) {
+  requireState(scene.key===recording.scene && validNumber(count,0,recording.steps.length,true),"回放检查点无效。");
+  let state=newTicket(scene,id);
+  for(let i=0;i<count;i++){
+    const event=recording.steps[i];
+    state=transition(state,{id:"archive-"+(i+1),revision:i,action:event.action,body:event.body},scene);
+    requireState(state.phase===event.phase,"回放与原始回执不一致。");
+  }
+  state.origin={ticket:recording.ticket,checkpoint:count};return state;
+}
 export function receipt(s,scene) {
   return {schema:"edgeops.uat.v1",source:"公开合成工单",ticket:s.id,device:s.device,phase:s.phase,
-    baseline:tally(scene.baseline),baseline_windows:scene.baseline,target:s.target,minimum:s.minimum,
+    origin:s.origin||null,baseline:tally(scene.baseline),baseline_windows:scene.baseline,target:s.target,minimum:s.minimum,
     evidence:s.evidence?{at:s.evidence.at,firmware:s.evidence.asset.firmware,sections:s.evidence.supported_ids,
     events:ids(s.evidence)}:null, approvals:s.approvals, attempts:s.attempts, turns:s.turns, audit:s.audit};
 }

@@ -7,7 +7,7 @@ import {resolve, dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {execFile, execFileSync} from "node:child_process";
 import {promisify} from "node:util";
-import {DeskError, newTicket, transition, receipt} from "./workflow.mjs";
+import {DeskError, newTicket, transition, receipt, replayTo} from "./workflow.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const python=process.env.EDGEOPS_PYTHON || (process.platform==="win32"?"python":"python3");
@@ -17,7 +17,7 @@ const html=readFileSync(resolve(root,"incident-room.html"),"utf8").replace('name
 const file=resolve(process.env.EDGEOPS_DB || resolve(root,"local-data/desk.sqlite"));
 mkdirSync(dirname(file),{recursive:true});const db=new DatabaseSync(file);
 db.exec("PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS workorders(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, state TEXT NOT NULL)");
-const find=db.prepare("SELECT state FROM workorders WHERE id=?"),insert=db.prepare("INSERT INTO workorders VALUES(?,0,?)");
+const find=db.prepare("SELECT state FROM workorders WHERE id=?"),insert=db.prepare("INSERT INTO workorders VALUES(?,?,?)");
 const replace=db.prepare("UPDATE workorders SET revision=?,state=? WHERE id=? AND revision=?");
 function get(id){const row=find.get(id);if(!row)throw new DeskError("工单不存在。",404);return JSON.parse(row.state);}
 async function body(req){
@@ -65,7 +65,9 @@ const server=createServer(async(req,res)=>{
    if(req.method==="POST"&&path==="/api/workorders"){
      const input=await body(req);
      if(typeof input.scene!=="string"||!Object.hasOwn(pack.scenes,input.scene))throw new DeskError("没有这类工单。");
-     const t=newTicket(pack.scenes[input.scene],randomUUID());insert.run(t.id,JSON.stringify(t));return send(201,t);
+     const scene=pack.scenes[input.scene], id=randomUUID();
+     const t=Object.hasOwn(input,"checkpoint")?replayTo(scene,pack.recording,input.checkpoint,id):newTicket(scene,id);
+     insert.run(t.id,t.revision,JSON.stringify(t));return send(201,t);
    }
    const m=path.match(/^\/api\/workorders\/([a-z0-9-]{36})(?:\/(commands|receipt))?$/);
    if(!m)throw new DeskError("找不到接口。",404);

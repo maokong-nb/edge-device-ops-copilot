@@ -43,5 +43,9 @@ test("HTTP 工单跨重启恢复，重复命令幂等，并发写仅一条成功
  await advance("retest",presetBatch(state,scenes.dual,"recovered"));await advance("sign",{confirm:true});
  const result=(await srv.request(path+"/receipt")).data;assert.equal(result.phase,"closed");
  assert.deepEqual(result.attempts.map(a=>a.business.seen),[19,19]);assert.deepEqual(result.attempts.map(a=>a.pass),[false,true]);
+ const fork=await srv.request("/api/workorders",{scene:"dual",checkpoint:4});
+ assert.equal(fork.status,201);assert.equal(fork.data.phase,"failed");assert.equal(fork.data.revision,4);
+ assert.equal((await srv.request("/api/workorders/"+fork.data.id)).data.origin.checkpoint,4);
+ assert.equal((await srv.request("/api/workorders",{scene:"firmware",checkpoint:4})).status,422);
  const separate=(await srv.request("/api/workorders",{scene:"dual"})).data;assert.equal(separate.revision,0);assert.notEqual(separate.id,state.id);
 });
