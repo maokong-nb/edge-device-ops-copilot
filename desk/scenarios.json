@@ -1,0 +1,12 @@
+[
+  {"key":"firmware","device":"GZ-07","site":"南门货道","title":"升级后，货道仍然漏检","question":"这台摄像头升级后为什么夜间漏检？","at":"22:06","next_at":"22:10","previous_at":"22:04","focus":"红外补光","target":90,"minimum":20,
+   "baseline":[{"id":"B07-A","seen":6,"total":10},{"id":"B07-B","seen":7,"total":10}],
+   "plans":[{"id":"light","label":"复核补光输出","covers":["IR2-4.2"],"task":"现场复核灯板接线与补光输出，保持同机位、同照度复测。"}],
+   "retests":{"partial":{"label":"补光恢复，仍有漏检","windows":[{"seen":8,"total":10,"metrics":{"lux":2,"ir_duty_pct":61,"capture_fps":18,"detect_fps":12,"dropped_pct":2}},{"seen":8,"total":10,"metrics":{"lux":2,"ir_duty_pct":63,"capture_fps":19,"detect_fps":13,"dropped_pct":1}}]},
+              "recovered":{"label":"补光与检出均恢复","windows":[{"seen":9,"total":10,"metrics":{"lux":2,"ir_duty_pct":61,"capture_fps":18,"detect_fps":12,"dropped_pct":2}},{"seen":10,"total":10,"metrics":{"lux":2,"ir_duty_pct":63,"capture_fps":19,"detect_fps":13,"dropped_pct":1}}]}}},
+  {"key":"dual","device":"GZ-08","site":"二层转角","title":"同一段视频，两种故障","question":"夜间运动目标拖影、同时掉帧，应该先排查什么？","at":"22:18","next_at":null,"previous_at":"22:14","focus":"曝光与推理队列","target":90,"minimum":20,
+   "baseline":[{"id":"B08-A","seen":5,"total":10},{"id":"B08-B","seen":6,"total":10}],
+   "plans":[{"id":"queue","label":"只复核推理队列","covers":["EDGE-5.3"],"task":"先复核推理队列与丢弃率，再用同一验收条件检查现场效果。"},{"id":"both","label":"同时复核曝光和队列","covers":["CL1-3.1","EDGE-5.3"],"task":"分别核对曝光与队列，复测时两条线索都需要新的观测。"}],
+   "retests":{"partial":{"label":"队列恢复，曝光仍异常","windows":[{"seen":9,"total":10,"metrics":{"lux":3,"exposure_ms":37,"capture_fps":18,"detect_fps":13,"dropped_pct":1}},{"seen":10,"total":10,"metrics":{"lux":3,"exposure_ms":38,"capture_fps":19,"detect_fps":14,"dropped_pct":2}}]},
+              "recovered":{"label":"曝光与队列均恢复","windows":[{"seen":9,"total":10,"metrics":{"lux":3,"exposure_ms":12,"capture_fps":18,"detect_fps":13,"dropped_pct":1}},{"seen":10,"total":10,"metrics":{"lux":3,"exposure_ms":13,"capture_fps":19,"detect_fps":14,"dropped_pct":2}}]}}}
+]

@@ -1,0 +1,334 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="desk-mode" content="portable"><meta name="theme-color" content="#132c30"><title>夜班诊断台 · 设备运维知识助手</title><style>:root{color-scheme:light;--ink:#122f32;--muted:#4c6464;--line:#bacbc3;--paper:#f4f7f2;--panel:#fff;--dark:#132f32;--teal:#126254;--green:#b6ed77;--warn:#a2411a;--fail:#9d3129;font:16px/1.55 "Inter","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0792f;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}header{background:var(--dark);color:#f3f7eb;display:flex;justify-content:space-between;align-items:center;padding:0 max(3vw,18px);gap:16px;min-height:65px}header nav{display:flex;align-self:stretch}nav button{border:0;border-bottom:3px solid transparent;background:none;color:#cbdad4;padding:8px 16px;font-size:.94rem}nav button[aria-current=page]{color:#cefa93;border-color:#c1ed7b}.brand{display:flex;align-items:center;gap:12px;font-size:1.15rem;white-space:nowrap}.english,.eyebrow,.over,.mono,.sidefoot,.time,code{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace}.english{font-size:.76rem;letter-spacing:.12em;color:#b5cbc1}.signal{display:flex;align-items:center;gap:3px;height:24px}.signal i{height:8px;width:3px;background:var(--green);border-radius:2px}.signal i:nth-child(2){height:19px}.signal i:nth-child(3){height:13px}.signal i:nth-child(4){height:23px}main{max-width:1550px;margin:auto;padding:23px max(3vw,18px) 60px}.mast,.headrow,.spread,.group{display:flex;align-items:center;justify-content:space-between;gap:12px}.mast{margin-bottom:22px}.eyebrow,.over{font-size:.8rem;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}.mast h1{font-size:clamp(1.65rem,3vw,2.5rem);letter-spacing:-.035em;line-height:1.15;margin:0}.mode,.pill,.chip{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:.84rem}.mode{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(165px,208px) minmax(0,1fr);gap:20px;align-items:start}.queue{border-top:2px solid var(--ink);padding-top:14px;min-width:0}.ticket{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;margin:8px 0;padding:13px;color:var(--ink)}.ticket[aria-pressed=true]{background:#dfeddc;border-left-color:var(--teal)}.ticket strong,.ticket small{display:block}.ticket small{color:var(--muted);margin-top:4px}.sidefoot{font-size:.78rem;color:var(--muted);padding:24px 0}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(235px,.85fr);gap:14px;align-items:start}.col{min-width:0}.card,.hero{border:1px solid var(--line);border-radius:9px;padding:18px;margin:0 0 14px;background:var(--panel);min-width:0}.hero{background:var(--dark);color:#f4f9ef;border:0;padding:19px 22px}.hero .over{color:#bfd7cb}.hero h2{font-size:clamp(1.4rem,2.2vw,2.15rem);line-height:1.22;margin:7px 0 12px}.hero .pill{color:#dafbb3;border-color:#547363;white-space:nowrap}.sub{color:var(--muted);font-size:.92rem;margin:4px 0}.hero .sub{color:#c5d8d1}.route{display:flex;gap:3px;list-style:none;padding:0;margin:14px 0 0}.route li{border-top:3px solid #4a6261;color:#a9c1b7;flex:1;padding-top:4px;font-size:.77rem}.route li.done{border-color:var(--green);color:#def5c8}.card h3{margin:0 0 8px;font-size:1.1rem}.card h4{margin:12px 0 4px}.card p{margin:6px 0 11px}.primary,.secondary,.quiet,.prompt{border-radius:5px;padding:8px 13px;border:1px solid var(--line);font-weight:600}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover{background:#0b493d}.secondary,.prompt,.quiet{background:#f6f9f3;color:var(--ink)}.quiet,.prompt{font-weight:500;padding:5px 9px;font-size:.88rem}.buttons,.prompts{display:flex;gap:8px;flex-wrap:wrap}.formline{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:9px 0 12px}.formline label{font-size:.87rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}.formline select,.formline input,#asktext{border:1px solid #8da79e;border-radius:5px;padding:6px 8px;background:white;color:var(--ink);min-width:0}.formline input[type=number]{width:78px}.formline select{max-width:100%;padding-right:14px}.verdict{border-left:4px solid var(--teal);background:#e7f1e7;padding:8px 11px;margin:10px 0}.verdict.bad{border-color:#b54c30;background:#f9eae2}.stat{font-size:2.5rem;font-weight:700;line-height:1.1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.barrow{display:grid;grid-template-columns:38px 1fr 58px;gap:6px;align-items:center;margin:7px 0;font-size:.84rem}.track{background:#e3eae4;height:9px;border-radius:2px;overflow:hidden}.track i{display:block;background:#2e826c;height:100%}.track.base i{background:#667e77}.right{color:var(--muted);text-align:right}.refs{font-size:.82rem;color:var(--teal);font-family:Consolas,monospace;overflow-wrap:anywhere}.chip{display:inline-block;margin:0 4px 3px 0;background:#eaf3e7}.gates,.timeline,.tools{list-style:none;padding:0;margin:6px 0}.gates li,.tools li,.timeline li{border-top:1px solid #dbe4dc;padding:7px 0}.gates span{font-size:.92rem}.ok{color:#17654a}.bad{color:var(--fail)}.tools code{font-size:.85rem}.query{display:flex;gap:6px;margin:10px 0}.query input{flex:1;min-width:0}.answer{border-top:1px solid #dce4dd;margin-top:10px;padding-top:8px;font-size:.95rem}.answer b{display:block}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;margin:7px 0;font-size:.87rem}td,th{text-align:left;padding:5px 7px;border-bottom:1px solid #d6e2da;vertical-align:top}th{color:var(--muted)}details{margin:8px 0;border-top:1px solid #d9e3da;padding-top:7px}summary{cursor:pointer;font-weight:600}blockquote{margin:8px 0;padding:5px 9px;border-left:3px solid #83a796;background:#f0f5ef;font-size:.93rem}a{color:#145e4f;text-underline-offset:3px}#notice{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);max-width:min(90vw,650px);background:var(--dark);color:white;border-radius:6px;padding:8px 15px;box-shadow:0 4px 20px #152b2529;z-index:2}#notice:empty{display:none}.muteline{font-size:.83rem;color:var(--muted)}.sourcegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sourcegrid article{border-top:3px solid var(--teal);padding:10px 0}.graph{width:100%;height:82px;display:block;margin:8px 0}.proof{font-size:.89rem}.ever{font-size:.82rem;color:#4e645b}
+@media(max-width:1000px){.layout{grid-template-columns:155px minmax(0,1fr);gap:12px}.grid{grid-template-columns:minmax(0,1.2fr) minmax(205px,.83fr)}.card,.hero{padding:13px}.english{display:none}}@media(max-width:780px){header{align-items:flex-start;flex-direction:column;gap:0;padding-top:10px}.brand{margin-left:3px}nav button{padding:8px 11px}.layout{display:block}.queue{margin-bottom:12px}.queue .over,.sidefoot{display:none}#queue{display:inline-flex;gap:5px;vertical-align:middle}.ticket{width:auto;margin:2px;padding:4px 8px;font-size:.9rem}.ticket small{display:none}.queue .quiet{font-size:.8rem}.grid{grid-template-columns:minmax(0,1.25fr) minmax(195px,.8fr)}main{padding-top:15px}.mast{margin-bottom:12px}}@media(max-width:620px){.grid,.sourcegrid{display:block}.mast{align-items:flex-end}.mode{font-size:.74rem;max-width:112px}.route li{font-size:.73rem}.hero .headrow{align-items:start}.formline{gap:8px}.card{padding:14px}.sourcegrid article{margin-bottom:10px}.group{flex-wrap:wrap}.ticket strong{font-size:.88rem}.brand{font-size:1.05rem}.queue .quiet{padding:3px 5px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><header><div class="brand"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>夜班诊断台</strong><span class="english">FIELD OPS</span></div><nav aria-label="工作区"><button data-tab="desk">工单工作台</button><button data-tab="audit">调查记录</button><button data-tab="fit">岗位与验收</button></nav></header>
+<main><div class="mast"><div><p class="eyebrow">广州园区 / 夜间值班</p><h1>设备运维工作台</h1></div><div class="mode" id="mode"></div></div>
+<section class="layout"><aside class="queue"><p class="over">工单队列</p><div id="queue"></div><button class="quiet" id="new">新建同类工单</button><div class="sidefoot">合成现场数据<br>2026 / 11 / 20 · UTC+8</div></aside><div id="workspace"></div></section>
+<p id="notice" role="status" aria-live="polite"></p></main>
+<template id="empty"></template><script id="pack" type="application/json">{"scenes":{"firmware":{"key":"firmware","device":"GZ-07","site":"南门货道","title":"升级后，货道仍然漏检","question":"这台摄像头升级后为什么夜间漏检？","at":"22:06","next_at":"22:10","previous_at":"22:04","focus":"红外补光","target":90,"minimum":20,"baseline":[{"id":"B07-A","seen":6,"total":10},{"id":"B07-B","seen":7,"total":10}],"plans":[{"id":"light","label":"复核补光输出","covers":["IR2-4.2"],"task":"现场复核灯板接线与补光输出，保持同机位、同照度复测。"}],"retests":{"partial":{"label":"补光恢复，仍有漏检","windows":[{"seen":8,"total":10,"metrics":{"lux":2,"ir_duty_pct":61,"capture_fps":18,"detect_fps":12,"dropped_pct":2}},{"seen":8,"total":10,"metrics":{"lux":2,"ir_duty_pct":63,"capture_fps":19,"detect_fps":13,"dropped_pct":1}}]},"recovered":{"label":"补光与检出均恢复","windows":[{"seen":9,"total":10,"metrics":{"lux":2,"ir_duty_pct":61,"capture_fps":18,"detect_fps":12,"dropped_pct":2}},{"seen":10,"total":10,"metrics":{"lux":2,"ir_duty_pct":63,"capture_fps":19,"detect_fps":13,"dropped_pct":1}}]}},"snapshots":{"22:06":{"device":"GZ-07","question":"这台摄像头升级后为什么夜间漏检？","at":"2026-11-20T22:06:00+08:00","window_min":10,"mode":"local","max_gap_seconds":300,"asset":{"row_id":"I07b","device":"GZ-07","location":"南门货道","model":"IR-210","firmware":"2.0.0","effective_at":"2026-11-20T14:05:00+00:00"},"events":[{"id":"E07-2206","at":"2026-11-20T14:06:00+00:00","metrics":{"lux":2.0,"ir_duty_pct":28.0,"exposure_ms":12.0,"capture_fps":18.0,"detect_fps":12.0,"dropped_pct":2.0}}],"checks":[{"id":"IR2-4.2","title":"夜间漏检与补光占空比","section":"4.2","quote":"本代固件以补光占空比记录输出。两条最近采样均满足低照度和低占空比时，可复核补光输出。","conditions":[{"field":"lux","op":"\u003c=","value":5},{"field":"ir_duty_pct","op":"\u003c","value":45}],"next":"复核同一时间窗的 PWM 占空比与红外画面，记录补光切换前后的差异。","state":"need_samples","samples":[{"event":"E07-2206","verdict":true,"values":{"lux":2.0,"ir_duty_pct":28.0}}],"missing":[]},{"id":"EDGE-5.3","title":"采集与检测帧率差","section":"5.3","quote":"连续两次出现采集速率充足、检测速率偏低、丢弃率偏高时，可复核推理队列积压。","conditions":[{"field":"capture_fps","op":">=","value":12},{"field":"detect_fps","op":"\u003c=","value":4},{"field":"dropped_pct","op":">=","value":25}],"next":"核对同一窗口的采集帧、处理帧与丢弃计数，检查检测队列是否持续积压。","state":"need_samples","samples":[{"event":"E07-2206","verdict":false,"values":{"capture_fps":18.0,"detect_fps":12.0,"dropped_pct":2.0}}],"missing":[]}],"supported_ids":[],"trace":[{"tool":"get_asset","args":{},"returned":["I07b"]},{"tool":"read_telemetry","args":{},"returned":["E07-2206"]},{"tool":"search_manual","args":{},"returned":["IR2-4.2","EDGE-5.3"]}],"status":"insufficient","title":"需要补充观测","next_step":"窗口内有 1 条同一固件采样；需要最近两条相隔不超过 300 秒的独立读数。"},"22:10":{"device":"GZ-07","question":"这台摄像头升级后为什么夜间漏检？","at":"2026-11-20T22:10:00+08:00","window_min":10,"mode":"local","max_gap_seconds":300,"asset":{"row_id":"I07b","device":"GZ-07","location":"南门货道","model":"IR-210","firmware":"2.0.0","effective_at":"2026-11-20T14:05:00+00:00"},"events":[{"id":"E07-2206","at":"2026-11-20T14:06:00+00:00","metrics":{"lux":2.0,"ir_duty_pct":28.0,"exposure_ms":12.0,"capture_fps":18.0,"detect_fps":12.0,"dropped_pct":2.0}},{"id":"E07-2209","at":"2026-11-20T14:09:00+00:00","metrics":{"lux":2.0,"ir_duty_pct":28.0,"exposure_ms":13.0,"capture_fps":19.0,"detect_fps":12.0,"dropped_pct":2.0}}],"checks":[{"id":"IR2-4.2","title":"夜间漏检与补光占空比","section":"4.2","quote":"本代固件以补光占空比记录输出。两条最近采样均满足低照度和低占空比时，可复核补光输出。","conditions":[{"field":"lux","op":"\u003c=","value":5},{"field":"ir_duty_pct","op":"\u003c","value":45}],"next":"复核同一时间窗的 PWM 占空比与红外画面，记录补光切换前后的差异。","state":"supported","samples":[{"event":"E07-2206","verdict":true,"values":{"lux":2.0,"ir_duty_pct":28.0}},{"event":"E07-2209","verdict":true,"values":{"lux":2.0,"ir_duty_pct":28.0}}],"missing":[]},{"id":"EDGE-5.3","title":"采集与检测帧率差","section":"5.3","quote":"连续两次出现采集速率充足、检测速率偏低、丢弃率偏高时，可复核推理队列积压。","conditions":[{"field":"capture_fps","op":">=","value":12},{"field":"detect_fps","op":"\u003c=","value":4},{"field":"dropped_pct","op":">=","value":25}],"next":"核对同一窗口的采集帧、处理帧与丢弃计数，检查检测队列是否持续积压。","state":"not_matched","samples":[{"event":"E07-2206","verdict":false,"values":{"capture_fps":18.0,"detect_fps":12.0,"dropped_pct":2.0}},{"event":"E07-2209","verdict":false,"values":{"capture_fps":19.0,"detect_fps":12.0,"dropped_pct":2.0}}],"missing":[]}],"supported_ids":["IR2-4.2"],"trace":[{"tool":"get_asset","args":{},"returned":["I07b"]},{"tool":"read_telemetry","args":{},"returned":["E07-2206","E07-2209"]},{"tool":"search_manual","args":{},"returned":["IR2-4.2","EDGE-5.3"]}],"status":"supported","title":"找到可复核的异常线索","next_step":"复核同一时间窗的 PWM 占空比与红外画面，记录补光切换前后的差异。"},"22:04":{"device":"GZ-07","question":"这台摄像头升级后为什么夜间漏检？","at":"2026-11-20T22:04:00+08:00","window_min":10,"mode":"local","max_gap_seconds":300,"asset":{"row_id":"I07a","device":"GZ-07","location":"南门货道","model":"IR-210","firmware":"1.9.1","effective_at":"2026-10-31T16:00:00+00:00"},"events":[{"id":"E07-2201","at":"2026-11-20T14:01:00+00:00","metrics":{"lux":2.0,"ir_ma":34.0,"exposure_ms":12.0,"capture_fps":18.0,"detect_fps":13.0,"dropped_pct":2.0}},{"id":"E07-2204","at":"2026-11-20T14:04:00+00:00","metrics":{"lux":2.0,"ir_ma":34.0,"exposure_ms":13.0,"capture_fps":19.0,"detect_fps":13.0,"dropped_pct":2.0}}],"checks":[{"id":"IR1-4.2","title":"夜间漏检与红外电流","section":"4.2","quote":"低照度下，两条最近的独立采样均显示灯板电流低于阈值时，可将红外补光不足列为排查线索。","conditions":[{"field":"lux","op":"\u003c=","value":5},{"field":"ir_ma","op":"\u003c","value":55}],"next":"采集同一视角的对照片段，复核灯板电流与环境照度是否同步变化。","state":"supported","samples":[{"event":"E07-2201","verdict":true,"values":{"lux":2.0,"ir_ma":34.0}},{"event":"E07-2204","verdict":true,"values":{"lux":2.0,"ir_ma":34.0}}],"missing":[]},{"id":"EDGE-5.3","title":"采集与检测帧率差","section":"5.3","quote":"连续两次出现采集速率充足、检测速率偏低、丢弃率偏高时，可复核推理队列积压。","conditions":[{"field":"capture_fps","op":">=","value":12},{"field":"detect_fps","op":"\u003c=","value":4},{"field":"dropped_pct","op":">=","value":25}],"next":"核对同一窗口的采集帧、处理帧与丢弃计数，检查检测队列是否持续积压。","state":"not_matched","samples":[{"event":"E07-2201","verdict":false,"values":{"capture_fps":18.0,"detect_fps":13.0,"dropped_pct":2.0}},{"event":"E07-2204","verdict":false,"values":{"capture_fps":19.0,"detect_fps":13.0,"dropped_pct":2.0}}],"missing":[]}],"supported_ids":["IR1-4.2"],"trace":[{"tool":"get_asset","args":{},"returned":["I07a"]},{"tool":"read_telemetry","args":{},"returned":["E07-2201","E07-2204"]},{"tool":"search_manual","args":{},"returned":["IR1-4.2","EDGE-5.3"]}],"status":"supported","title":"找到可复核的异常线索","next_step":"采集同一视角的对照片段，复核灯板电流与环境照度是否同步变化。"}}},"dual":{"key":"dual","device":"GZ-08","site":"二层转角","title":"同一段视频，两种故障","question":"夜间运动目标拖影、同时掉帧，应该先排查什么？","at":"22:18","next_at":null,"previous_at":"22:14","focus":"曝光与推理队列","target":90,"minimum":20,"baseline":[{"id":"B08-A","seen":5,"total":10},{"id":"B08-B","seen":6,"total":10}],"plans":[{"id":"queue","label":"只复核推理队列","covers":["EDGE-5.3"],"task":"先复核推理队列与丢弃率，再用同一验收条件检查现场效果。"},{"id":"both","label":"同时复核曝光和队列","covers":["CL1-3.1","EDGE-5.3"],"task":"分别核对曝光与队列，复测时两条线索都需要新的观测。"}],"retests":{"partial":{"label":"队列恢复，曝光仍异常","windows":[{"seen":9,"total":10,"metrics":{"lux":3,"exposure_ms":37,"capture_fps":18,"detect_fps":13,"dropped_pct":1}},{"seen":10,"total":10,"metrics":{"lux":3,"exposure_ms":38,"capture_fps":19,"detect_fps":14,"dropped_pct":2}}]},"recovered":{"label":"曝光与队列均恢复","windows":[{"seen":9,"total":10,"metrics":{"lux":3,"exposure_ms":12,"capture_fps":18,"detect_fps":13,"dropped_pct":1}},{"seen":10,"total":10,"metrics":{"lux":3,"exposure_ms":13,"capture_fps":19,"detect_fps":14,"dropped_pct":2}}]}},"snapshots":{"22:18":{"device":"GZ-08","question":"夜间运动目标拖影、同时掉帧，应该先排查什么？","at":"2026-11-20T22:18:00+08:00","window_min":10,"mode":"local","max_gap_seconds":300,"asset":{"row_id":"I08","device":"GZ-08","location":"二层转角","model":"CL-320","firmware":"1.3.0","effective_at":"2026-10-31T16:00:00+00:00"},"events":[{"id":"E08-2209","at":"2026-11-20T14:09:00+00:00","metrics":{"lux":3.0,"exposure_ms":13.0,"capture_fps":19.0,"detect_fps":3.0,"dropped_pct":32.0}},{"id":"E08-2214","at":"2026-11-20T14:14:00+00:00","metrics":{"lux":3.0,"exposure_ms":38.0,"capture_fps":18.0,"detect_fps":3.0,"dropped_pct":32.0}},{"id":"E08-2217","at":"2026-11-20T14:17:00+00:00","metrics":{"lux":3.0,"exposure_ms":39.0,"capture_fps":19.0,"detect_fps":3.0,"dropped_pct":32.0}}],"checks":[{"id":"CL1-3.1","title":"运动目标拖影与长曝光","section":"3.1","quote":"在采集帧率充足时，低照度与较长曝光同时出现且连续两次成立，可复核运动目标拖影。","conditions":[{"field":"lux","op":"\u003c=","value":8},{"field":"exposure_ms","op":">=","value":30},{"field":"capture_fps","op":">=","value":12}],"next":"采集静止和移动目标的对照片段，对照曝光时长判定是否出现运动拖影。","state":"supported","samples":[{"event":"E08-2214","verdict":true,"values":{"lux":3.0,"exposure_ms":38.0,"capture_fps":18.0}},{"event":"E08-2217","verdict":true,"values":{"lux":3.0,"exposure_ms":39.0,"capture_fps":19.0}}],"missing":[]},{"id":"EDGE-5.3","title":"采集与检测帧率差","section":"5.3","quote":"连续两次出现采集速率充足、检测速率偏低、丢弃率偏高时，可复核推理队列积压。","conditions":[{"field":"capture_fps","op":">=","value":12},{"field":"detect_fps","op":"\u003c=","value":4},{"field":"dropped_pct","op":">=","value":25}],"next":"核对同一窗口的采集帧、处理帧与丢弃计数，检查检测队列是否持续积压。","state":"supported","samples":[{"event":"E08-2214","verdict":true,"values":{"capture_fps":18.0,"detect_fps":3.0,"dropped_pct":32.0}},{"event":"E08-2217","verdict":true,"values":{"capture_fps":19.0,"detect_fps":3.0,"dropped_pct":32.0}}],"missing":[]}],"supported_ids":["CL1-3.1","EDGE-5.3"],"trace":[{"tool":"get_asset","args":{},"returned":["I08"]},{"tool":"read_telemetry","args":{},"returned":["E08-2209","E08-2214","E08-2217"]},{"tool":"search_manual","args":{},"returned":["CL1-3.1","EDGE-5.3"]}],"status":"multiple","title":"同时支持多条线索","next_step":"采集静止和移动目标的对照片段，对照曝光时长判定是否出现运动拖影。 核对同一窗口的采集帧、处理帧与丢弃计数，检查检测队列是否持续积压。"},"22:14":{"device":"GZ-08","question":"夜间运动目标拖影、同时掉帧，应该先排查什么？","at":"2026-11-20T22:14:00+08:00","window_min":10,"mode":"local","max_gap_seconds":300,"asset":{"row_id":"I08","device":"GZ-08","location":"二层转角","model":"CL-320","firmware":"1.3.0","effective_at":"2026-10-31T16:00:00+00:00"},"events":[{"id":"E08-2206","at":"2026-11-20T14:06:00+00:00","metrics":{"lux":3.0,"exposure_ms":12.0,"capture_fps":18.0,"detect_fps":3.0,"dropped_pct":32.0}},{"id":"E08-2209","at":"2026-11-20T14:09:00+00:00","metrics":{"lux":3.0,"exposure_ms":13.0,"capture_fps":19.0,"detect_fps":3.0,"dropped_pct":32.0}},{"id":"E08-2214","at":"2026-11-20T14:14:00+00:00","metrics":{"lux":3.0,"exposure_ms":38.0,"capture_fps":18.0,"detect_fps":3.0,"dropped_pct":32.0}}],"checks":[{"id":"CL1-3.1","title":"运动目标拖影与长曝光","section":"3.1","quote":"在采集帧率充足时，低照度与较长曝光同时出现且连续两次成立，可复核运动目标拖影。","conditions":[{"field":"lux","op":"\u003c=","value":8},{"field":"exposure_ms","op":">=","value":30},{"field":"capture_fps","op":">=","value":12}],"next":"采集静止和移动目标的对照片段，对照曝光时长判定是否出现运动拖影。","state":"conflicting","samples":[{"event":"E08-2209","verdict":false,"values":{"lux":3.0,"exposure_ms":13.0,"capture_fps":19.0}},{"event":"E08-2214","verdict":true,"values":{"lux":3.0,"exposure_ms":38.0,"capture_fps":18.0}}],"missing":[]},{"id":"EDGE-5.3","title":"采集与检测帧率差","section":"5.3","quote":"连续两次出现采集速率充足、检测速率偏低、丢弃率偏高时，可复核推理队列积压。","conditions":[{"field":"capture_fps","op":">=","value":12},{"field":"detect_fps","op":"\u003c=","value":4},{"field":"dropped_pct","op":">=","value":25}],"next":"核对同一窗口的采集帧、处理帧与丢弃计数，检查检测队列是否持续积压。","state":"supported","samples":[{"event":"E08-2209","verdict":true,"values":{"capture_fps":19.0,"detect_fps":3.0,"dropped_pct":32.0}},{"event":"E08-2214","verdict":true,"values":{"capture_fps":18.0,"detect_fps":3.0,"dropped_pct":32.0}}],"missing":[]}],"supported_ids":["EDGE-5.3"],"trace":[{"tool":"get_asset","args":{},"returned":["I08"]},{"tool":"read_telemetry","args":{},"returned":["E08-2206","E08-2209","E08-2214"]},{"tool":"search_manual","args":{},"returned":["CL1-3.1","EDGE-5.3"]}],"status":"supported","title":"找到可复核的异常线索","next_step":"核对同一窗口的采集帧、处理帧与丢弃计数，检查检测队列是否持续积压。"}}}},"fields":{"lux":["照度","lx"],"ir_ma":["红外电流","mA"],"ir_duty_pct":["补光占空比","%"],"exposure_ms":["曝光","ms"],"capture_fps":["采集帧率","fps"],"detect_fps":["检测帧率","fps"],"dropped_pct":["丢弃率","%"]},"manuals":[{"id":"IR1-4.2","title":"夜间漏检与红外电流","models":["IR-210"],"min_fw":"1.0.0","before_fw":"2.0.0","section":"4.2","conditions":[{"field":"lux","op":"\u003c=","value":5},{"field":"ir_ma","op":"\u003c","value":55}],"terms":["红外","补光","灯板","夜间漏检","IR"],"next":"采集同一视角的对照片段，复核灯板电流与环境照度是否同步变化。","excerpt":"低照度下，两条最近的独立采样均显示灯板电流低于阈值时，可将红外补光不足列为排查线索。"},{"id":"IR2-4.2","title":"夜间漏检与补光占空比","models":["IR-210"],"min_fw":"2.0.0","before_fw":"3.0.0","section":"4.2","conditions":[{"field":"lux","op":"\u003c=","value":5},{"field":"ir_duty_pct","op":"\u003c","value":45}],"terms":["红外","夜里","补光","灯板","PWM","夜间漏检"],"next":"复核同一时间窗的 PWM 占空比与红外画面，记录补光切换前后的差异。","excerpt":"本代固件以补光占空比记录输出。两条最近采样均满足低照度和低占空比时，可复核补光输出。"},{"id":"CL1-3.1","title":"运动目标拖影与长曝光","models":["CL-320"],"min_fw":"1.0.0","before_fw":"2.0.0","section":"3.1","conditions":[{"field":"lux","op":"\u003c=","value":8},{"field":"exposure_ms","op":">=","value":30},{"field":"capture_fps","op":">=","value":12}],"terms":["拖影","彩色","曝光","人走过","夜间漏检","运动模糊"],"next":"采集静止和移动目标的对照片段，对照曝光时长判定是否出现运动拖影。","excerpt":"在采集帧率充足时，低照度与较长曝光同时出现且连续两次成立，可复核运动目标拖影。"},{"id":"EDGE-5.3","title":"采集与检测帧率差","models":["IR-210","CL-320"],"min_fw":"1.0.0","before_fw":"3.0.0","section":"5.3","conditions":[{"field":"capture_fps","op":">=","value":12},{"field":"detect_fps","op":"\u003c=","value":4},{"field":"dropped_pct","op":">=","value":25}],"terms":["掉帧","队列","丢帧","卡顿","吞吐","夜间漏检","跳帧"],"next":"核对同一窗口的采集帧、处理帧与丢弃计数，检查检测队列是否持续积压。","overrides":{"CL-320":{"min_fw":"1.0.0","before_fw":"2.0.0"}},"excerpt":"连续两次出现采集速率充足、检测速率偏低、丢弃率偏高时，可复核推理队列积压。"}]}</script><script type="module">/* The same transition code runs in the portable demo and the SQLite service. */
+class DeskError extends Error {
+  constructor(message, status = 422) { super(message); this.status = status; }
+}
+const phases = {
+  reported: "待调查", waiting: "待补采", diagnosed: "已定位线索", draft: "待人工审批",
+  approved: "待现场复测", failed: "复测未通过", ready: "待签收", closed: "已签收"
+};
+function newTicket(scene, id) {
+  return {schema:1, id, scene:scene.key, device:scene.device, revision:0, phase:"reported",
+    clock:scene.at, target:scene.target, minimum:scene.minimum, evidence:null, plan:null,
+    approvals:[], attempts:[], turns:[], audit:[], requests:[]};
+}
+function requireState(condition, text) { if (!condition) throw new DeskError(text); }
+function validNumber(value,min,max,integer=false) {
+  return typeof value === "number" && Number.isFinite(value) && value>=min && value<=max &&
+    (!integer || Number.isInteger(value));
+}
+function tally(windows) {
+  const seen=windows.reduce((sum,w)=>sum+w.seen,0), total=windows.reduce((sum,w)=>sum+w.total,0);
+  return {seen,total,rate:total?Math.round(1000*seen/total)/10:null};
+}
+function ids(result) { return result?.events?.map(e=>e.id) || []; }
+function makeTurn(s, question, answer, tools, refs=[]) {
+  s.turns.push({question,answer,tools,refs:[...new Set(refs)]});
+}
+function observe(s,scene,clock,resolved) {
+  const r=resolved || scene.snapshots[clock];
+  requireState(r?.device===s.device && r.at===scene.snapshots[clock].at,"本次证据的设备或时刻不一致。");
+  s.clock=clock; s.evidence=r;
+  s.phase=r.supported_ids.length?"diagnosed":"waiting";
+  makeTurn(s,scene.question,r.title+"。"+r.next_step,r.trace,[...r.supported_ids,...ids(r)]);
+}
+const bounds = {
+  "IR2-4.2":[["ir_duty_pct",">=",45]],
+  "CL1-3.1":[["exposure_ms","<",30]],
+  "EDGE-5.3":[["detect_fps",">",4],["dropped_pct","<",25]]
+};
+const compare={">=":(a,b)=>a>=b,">":(a,b)=>a>b,"<":(a,b)=>a<b};
+function clockLabel(time) {
+  return new Date(time).toISOString().replace(".000Z","Z");
+}
+function presetBatch(s,scene,preset) {
+  const record=scene.retests[preset];
+  requireState(record,"未知复测样本。");
+  const prev=s.attempts.at(-1), anchor=prev ? Date.parse(prev.windows[1].at) :
+    Date.parse(s.evidence?.at || scene.snapshots[scene.at].at);
+  return {firmware:s.evidence?.asset?.firmware,device:s.device, windows:record.windows.map((w,i)=>({
+    ...structuredClone(w), id:s.device+"-R"+(s.attempts.length+1)+(i===0?"A":"B"),
+    at:clockLabel(anchor+(i+1)*120000)
+  }))};
+}
+function assess(s,scene,batch) {
+  requireState(batch && typeof batch === "object" && Array.isArray(batch.windows) && batch.windows.length===2,
+    "必须提交两个独立复测窗口。");
+  const expected=s.evidence, windows=batch.windows;
+  const lastTime=s.attempts.length? Date.parse(s.attempts.at(-1).windows[1].at):Date.parse(expected.at);
+  const priorIds=new Set([...ids(expected),...s.attempts.flatMap(r=>r.windows.map(w=>w.id))]);
+  const used=new Set(), safeFields=new Set(["lux","ir_duty_pct","ir_ma","exposure_ms","capture_fps","detect_fps","dropped_pct"]);
+  let last=lastTime;
+  for (const w of windows) {
+    requireState(w && typeof w.id==="string" && /^[\w.-]{1,64}$/.test(w.id) && !used.has(w.id) && !priorIds.has(w.id),"复测记录 ID 缺失或已使用。");
+    used.add(w.id);
+    const ts=Date.parse(w.at);
+    requireState(typeof w.at==="string" && /(Z|[+-]\d\d:\d\d)$/.test(w.at) && Number.isFinite(ts) && ts>last,"需要按时间递增的全新复测记录。");
+    last=ts;
+    requireState(validNumber(w.total,1,10000,true) && validNumber(w.seen,0,w.total,true),"检出数与标注数必须是有效整数，检出数不可超过标注数。");
+    requireState(w.metrics && typeof w.metrics==="object" && !Array.isArray(w.metrics),"复测指标格式错误。");
+    for (const [k,v] of Object.entries(w.metrics))
+      requireState(safeFields.has(k) && validNumber(v,0,k.endsWith("_pct")?100:1000000),"未识别的测点或读数越界。");
+  }
+  requireState(batch.device===s.device && batch.firmware===expected.asset.firmware,"设备及固件必须与审批时一致，请重新建单调查。");
+  const baseLux=expected.events.at(-1).metrics.lux;
+  const refs=windows.map(w=>w.id);
+  const gates=[];
+  function gate(key,title,pass,detail){ gates.push({key,title,pass,detail,refs}); }
+  const dt=(Date.parse(windows[1].at)-Date.parse(windows[0].at))/1000;
+  gate("cadence","站点采样间隔",dt<=expected.max_gap_seconds,dt+" 秒 / 上限 "+expected.max_gap_seconds+" 秒");
+  const lux=windows.map(w=>w.metrics.lux);
+  gate("conditions","同工况复测",lux.every(v=>Number.isFinite(v)&&Math.abs(v-baseLux)<=1),
+    "原始 "+baseLux+" lx，复测 "+lux.map(v=>v??"缺失").join("、")+" lx（允许 ±1 lx）");
+  if (expected.supported_ids.some(id=>id==="CL1-3.1"||id==="EDGE-5.3"))
+    gate("capture","采集端持续供帧",windows.every(w=>w.metrics.capture_fps>=12),
+      windows.map(w=>w.metrics.capture_fps??"缺失").join("、")+" fps / 最低 12 fps");
+  for (const id of expected.supported_ids) {
+    const rules=bounds[id];
+    requireState(rules,"该条款还没有验收规范。");
+    const descriptions=rules.map(([key,op,v])=>key+" "+op+" "+v+"（"+windows.map(w=>w.metrics[key]??"缺失").join("、")+"）");
+    const pass=windows.every(w=>rules.every(([key,op,v])=>Number.isFinite(w.metrics[key])&&compare[op](w.metrics[key],v)));
+    gate(id,"复核 "+id,pass,descriptions.join(" / "));
+  }
+  const business=tally(windows);
+  gate("volume","人工标注量",business.total>=s.minimum,business.total+" / 至少 "+s.minimum+" 次通行");
+  gate("recall","现场检出率",business.seen*100>=s.target*business.total,
+    business.seen+" / "+business.total+" = "+business.rate+"% · 约定 ≥ "+s.target+"%");
+  return {device:batch.device,firmware:batch.firmware,windows:structuredClone(windows),business,gates,
+    pass:gates.every(g=>g.pass),approval:s.approvals.at(-1)?.revision??null};
+}
+function followup(s,scene,question) {
+  requireState(typeof question==="string"&&question.trim()&&question.length<=280,"问题限 1–280 字。");
+  const q=question.trim(),e=s.evidence,refs=e?[...e.supported_ids,...ids(e)]:[];
+  let answer,tool,found=[];
+  if (/签收|验收|门槛|复测|关闭|通过|达标/.test(q)) {
+    const a=s.attempts.at(-1);
+    const failed=a?.gates.filter(g=>!g.pass).map(g=>g.title+" "+g.detail);
+    answer=a ? (failed.length?"当前工单未达标。"+failed.join("；"):"该次复测所有门槛均已通过。")+" 人工签收状态为"+phases[s.phase]+"。"
+      :"验收约定要求两条新记录、同设备和固件、同照度、原线索恢复，且至少 "+s.minimum+" 次通行、检出率达到 "+s.target+"%。当前为"+phases[s.phase]+"。";
+    tool="read_acceptance";found=a?.windows.map(w=>w.id)||[];
+  } else if (/旧|升级前|对比|之前/.test(q)) {
+    const old=scene.snapshots[scene.previous_at];
+    answer=scene.previous_at+" 的固件为 "+old.asset.firmware+"，支持 "+(old.supported_ids.join("、")||"无")+"。当前 "+s.clock+" 的固件为 "+(e?.asset?.firmware||scene.snapshots[s.clock].asset.firmware)+"。每次判断单独使用当时生效的台账与采样。";
+    tool="compare_as_of";found=[old.asset.row_id,...old.supported_ids,...ids(old),...refs];
+  } else if (/工单|做到哪|进度|上一|上次|方案/.test(q)) {
+    answer="工单 "+s.device+" 现为"+phases[s.phase]+"。"+(s.plan?"最近方案为“"+s.plan.label+"”。":"尚未提交方案。")+"已登记 "+s.attempts.length+" 次复测。";
+    tool="read_work_order";found=[s.id];
+  } else if (/证据|依据|哪条|手册|样本|采样|为什么|漏检|假设|拖影|掉帧|缺什么/.test(q)) {
+    answer=e?e.title+"。"+e.next_step+" "+(e.supported_ids.length?"当前得到支持的章节为 "+e.supported_ids.join("、")+"。":"该时窗有 "+e.events.length+" 条采样。"):"请先调查，在工单中取得带时刻的台账、采样和手册。";
+    tool="read_evidence";found=refs;
+  } else {
+    answer="可以追问该设备的证据、升级前对照、工单进度或签收门槛。";tool="clarify_intent";
+  }
+  makeTurn(s,q,answer,[{tool,args:{device:s.device},returned:found}],found);
+}
+function transition(current,command,scene,resolved=null) {
+  requireState(command && typeof command.id==="string" && /^[A-Za-z0-9_-]{1,80}$/.test(command.id),"命令缺少有效请求标识。");
+  const body=command.body??{},fingerprint=JSON.stringify([command.action,body]);
+  const duplicate=current.requests.find(x=>x.id===command.id);
+  if (duplicate) {
+    if (duplicate.fingerprint!==fingerprint) throw new DeskError("相同请求编号携带不同内容。",409);
+    return current;
+  }
+  if(command.revision!==current.revision) throw new DeskError("工单已由另一个窗口更新，请刷新。",409);
+  requireState(current.revision<160,"单个演示工单已到记录上限，请新建工单。");
+  const s=structuredClone(current), action=command.action, before=s.phase;
+  const atPhase=(...allowed)=>requireState(allowed.includes(s.phase),"当前状态“"+phases[s.phase]+"”不允许这项操作。");
+  let note, refs=[];
+  switch(action) {
+    case "investigate":
+      atPhase("reported");observe(s,scene,s.clock,resolved);note="查询台账、时窗采样与手册";refs=s.turns.at(-1).refs;break;
+    case "collect":
+      atPhase("waiting");requireState(scene.next_at && scene.next_at!==s.clock,"没有更多演示采样。");
+      observe(s,scene,scene.next_at,resolved);note="取得后续独立采样，重新判断";refs=s.turns.at(-1).refs;break;
+    case "ask":
+      followup(s,scene,body.text);note="回答工单内的追问";refs=s.turns.at(-1).refs;break;
+    case "propose": {
+      atPhase("diagnosed","draft","failed");const p=scene.plans.find(o=>o.id===body.plan);
+      requireState(p,"请选择可用检修方案。");requireState(validNumber(body.target,50,100,true),"验收目标须为 50–100 的整数。");
+      s.plan=structuredClone(p);s.target=body.target;s.phase="draft";note="提交方案 · "+p.label+" · 目标 "+s.target+"%";refs=p.covers;break;
+    }
+    case "approve":
+      atPhase("draft");requireState(body.confirm===true,"请人工确认方案。");
+      s.phase="approved";s.approvals.push({revision:s.revision+1,plan:s.plan.id,target:s.target,minimum:s.minimum});
+      note="现场负责人确认方案和验收门槛";refs=s.plan.covers;break;
+    case "retest": {
+      atPhase("approved","failed","ready");const a=assess(s,scene,body);
+      s.attempts.push(a);s.phase=a.pass?"ready":"failed";refs=a.windows.map(w=>w.id);
+      note=(a.pass?"达标":"退回")+" · "+a.business.seen+"/"+a.business.total+" 次检出";break;
+    }
+    case "sign":
+      atPhase("ready");requireState(body.confirm===true,"需要显式确认签收。");
+      s.phase="closed";note="现场验收签收";refs=s.attempts.at(-1).windows.map(w=>w.id);break;
+    default: throw new DeskError("未知工单操作。");
+  }
+  s.revision++;s.audit.push({rev:s.revision,action,from:before,to:s.phase,note,refs});
+  s.requests.push({id:command.id,fingerprint});return s;
+}
+function receipt(s,scene) {
+  return {schema:"edgeops.uat.v1",source:"公开合成工单",ticket:s.id,device:s.device,phase:s.phase,
+    baseline:tally(scene.baseline),baseline_windows:scene.baseline,target:s.target,minimum:s.minimum,
+    evidence:s.evidence?{at:s.evidence.at,firmware:s.evidence.asset.firmware,sections:s.evidence.supported_ids,
+    events:ids(s.evidence)}:null, approvals:s.approvals, attempts:s.attempts, turns:s.turns, audit:s.audit};
+}
+
+const pack=JSON.parse(document.getElementById("pack").textContent);
+const serverMode=document.querySelector('meta[name="desk-mode"]').content==="server";
+const params=new URLSearchParams(location.search);
+const namespace="edgeops-desk-v1-"+(serverMode?"service":"browser");
+const root=document.getElementById("workspace");
+let key=Object.hasOwn(pack.scenes,params.get("case"))?params.get("case"):"firmware", scene=pack.scenes[key], ticket;
+let tab=["audit","fit"].includes(location.hash.slice(1))?location.hash.slice(1):"desk";
+let working=false, preset="partial", selectedPlan="", draftBatch=null, noticeTimer;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const btn=(label,action,cls="primary")=>'<button type="button" class="'+cls+'" data-do="'+action+'">'+esc(label)+'</button>';
+const pct=(seen,total)=>total?Math.round(1000*seen/total)/10:0;
+const stamp=v=>new Intl.DateTimeFormat("zh-CN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Shanghai",hourCycle:"h23"}).format(new Date(v));
+function note(msg){$("notice").textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$("notice").textContent="",4200);}
+function id(){return crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,"0")).join("");}
+const memory=new Map();
+function localGet(k){try{return localStorage.getItem(k)??memory.get(k);}catch{return memory.get(k);}}
+function localPut(k,v){memory.set(k,v);try{localStorage.setItem(k,v);}catch{note("此浏览器仅在当前标签页保留记录，可导出验收单。");}}
+async function api(path,method="GET",body){
+ const r=await fetch(path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+ const v=await r.json();if(!r.ok) throw new DeskError(v.error||"工单服务未响应",r.status);return v;
+}
+function storedId(){return localGet(namespace+"-active-"+key);}
+async function loadTicket(fresh=false){
+ const old=storedId();
+ if(old&&!fresh){
+   if(serverMode){
+     try{return await api("/api/workorders/"+old);}catch(e){if(e.status!==404)throw e;}
+   }else{
+     const text=localGet(namespace+"-"+old);
+     if(text){const s=JSON.parse(text);if(s.schema===1&&s.scene===key)return s;}
+   }
+ }
+ const s=serverMode?await api("/api/workorders","POST",{scene:key}):newTicket(scene,id());
+ localPut(namespace+"-active-"+key,s.id);if(!serverMode)localPut(namespace+"-"+s.id,JSON.stringify(s));return s;
+}
+async function choose(k,fresh=false){
+ key=k;scene=pack.scenes[k];preset="partial";selectedPlan="";draftBatch=null;ticket=await loadTicket(fresh);render();
+}
+async function act(action,body={}){
+ const cmd={id:id(),revision:ticket.revision,action,body};
+ if(serverMode){
+   try{ticket=await api("/api/workorders/"+ticket.id+"/commands","POST",cmd);}
+   catch(e){if(e.status===409){ticket=await api("/api/workorders/"+ticket.id);draftBatch=null;render();}throw e;}
+ }else{
+   const run=()=>{const raw=localGet(namespace+"-"+ticket.id),latest=raw?JSON.parse(raw):ticket;
+     try{ticket=transition(latest,cmd,scene);}catch(e){ticket=latest;draftBatch=null;render();throw e;}
+     localPut(namespace+"-"+ticket.id,JSON.stringify(ticket));};
+   if(navigator.locks?.request)await navigator.locks.request(namespace+"-"+ticket.id,run);else run();
+ }
+ if(action!=="ask"){draftBatch=null;selectedPlan="";}
+ render();
+}
+function caseQueue(){return Object.values(pack.scenes).map(s=>'<button class="ticket" data-scene="'+s.key+'" aria-pressed="'+(key===s.key)+'"><strong>'+esc(s.device)+' · '+esc(s.site)+'</strong><small>'+esc(s.focus)+'</small></button>').join("");}
+function render(){
+ $("mode").textContent=serverMode?"本地 API · SQLite":"浏览器演练 · 合成数据";
+ $("queue").innerHTML=caseQueue();
+ document.querySelectorAll("[data-tab]").forEach(el=>el.setAttribute("aria-current",el.dataset.tab===tab?"page":"false"));
+ root.innerHTML=tab==="fit"?roleView():tab==="audit"?auditView():deskView();
+ if(tab==="desk"){drawChart();if($("preset"))renderFields();}
+}
+function hero(){
+ const stage=({reported:0,waiting:0,diagnosed:1,draft:1,approved:2,failed:2,ready:3,closed:3})[ticket.phase];
+ return '<section class="hero"><div class="headrow"><p class="over">'+esc(scene.device)+' / '+esc(scene.site)+'</p><span class="pill">'+esc(phases[ticket.phase])+'</span></div><h2>'+esc(scene.title)+'</h2><div class="sub">报修 '+esc(scene.at)+' · 当前证据时刻 '+esc(ticket.clock)+' · '+(ticket.evidence?'固件 '+esc(ticket.evidence.asset.firmware):'等待查询台账')+'</div><ol class="route">'+["调查与取证","方案与审批","复测与退回","人工签收"].map((x,i)=>'<li class="'+(i<=stage?"done":"")+'">'+x+'</li>').join("")+'</ol></section>';
+}
+function deskView(){
+ return hero()+'<div class="grid"><div class="col"><section class="card" id="actioncard">'+actionPanel()+'</section>'+chatPanel()+'</div><div class="col">'+scoreCard()+evidenceCard()+'</div></div>';
+}
+function actionPanel(){
+ const s=ticket,p=s.phase;
+ if(p==="reported")return '<p class="over">现场报修</p><h3>'+esc(scene.question)+'</h3><p>值班员提交了两组人工标注和设备编号。开始调查，查看报修时刻能用的手册与采样。</p>'+btn("开始调查","investigate");
+ if(p==="waiting")return '<p class="over">取证中 / '+esc(s.clock)+'</p><h3>刚升级，只有一条新读数</h3><p>'+esc(s.evidence.next_step)+'</p>'+btn("读取 "+scene.next_at+" 的新采样","collect");
+ if(p==="diagnosed"||p==="draft"||p==="failed"&&selectedPlan==="revise"){
+  if(p==="draft")return '<p class="over">人工审批</p><h3>'+esc(s.plan.label)+'</h3><p>'+esc(s.plan.task)+'</p><div class="verdict">签收约定 · 至少 '+s.minimum+' 次标注通行，检出率 ≥ '+s.target+'%，每条已定位线索都须复核。</div>'+btn("确认方案并进入复测","approve");
+  return '<p class="over">现场处置方案</p><h3>'+esc(s.evidence.title)+'</h3><p>'+esc(s.evidence.supported_ids.join("、"))+'。请选定现场检修范围和业务验收门槛。</p><div class="formline"><label>检修方案<select id="plan">'+scene.plans.map(o=>'<option value="'+o.id+'">'+esc(o.label)+'</option>').join("")+'</select></label><label>最低检出率 %<input id="target" type="number" min="50" max="100" value="'+s.target+'"></label></div>'+btn("提交方案","propose");
+ }
+ if(p==="closed")return '<p class="over">本次工单已签收</p><h3>交付记录已经生成</h3><p>工单保留诊断来源、每次复测的通过与退回原因，以及人工审批顺序。</p><div class="buttons">'+btn("下载验收报告","markdown")+btn("下载完整 JSON","json","secondary")+btn("查看调查记录","audit","quiet")+'</div>';
+ if(p==="ready")return '<p class="over">等待现场签收</p><h3>本次复测的全部门槛已通过</h3>'+verdict(s.attempts.at(-1))+btn("确认签收","sign");
+ return '<p class="over">现场复测 / 第 '+(s.attempts.length+1)+' 次</p><h3>'+(p==="failed"?"有验收项未通过，工单已退回":"录入两个窗口的复测结果")+'</h3>'+(p==="failed"?verdict(s.attempts.at(-1)):"")+'<label>模拟现场回执 <select id="preset">'+Object.entries(scene.retests).map(([k,v])=>'<option value="'+k+'" '+(k===preset?'selected':'')+'>'+esc(v.label)+'</option>').join("")+'</select></label><div id="fields"></div><div class="buttons">'+btn("核验本次复测","retest")+(p==="failed"?btn("修订方案","revise","quiet"):"")+'</div>';
+}
+function verdict(a){return '<div class="verdict '+(a.pass?"":"bad")+'"><strong>'+a.business.seen+'/'+a.business.total+' 次检出 · '+a.business.rate+'%</strong><ul class="gates">'+a.gates.map(g=>'<li><span class="'+(g.pass?"ok":"bad")+'">'+(g.pass?"✓ ":"× ")+esc(g.title)+'</span> <small>'+esc(g.detail)+'</small></li>').join("")+'</ul></div>';}
+function renderFields(){
+ draftBatch=draftBatch||presetBatch(ticket,scene,preset);
+ const fields=Object.keys(draftBatch.windows[0].metrics);
+ const table=(list)=>'<div class="tablewrap"><table><thead><tr><th>指标</th><th>窗口 A</th><th>窗口 B</th></tr></thead><tbody>'+list.map(([k,label])=>'<tr><th>'+esc(label)+'</th>'+draftBatch.windows.map((w,i)=>'<td><input aria-label="'+esc(label)+' '+(i?"B":"A")+'" class="measure" type="number" min="0" step="'+(k==="seen"||k==="total"?"1":"any")+'" data-w="'+i+'" data-f="'+k+'" value="'+esc(k==="seen"||k==="total"?w[k]:w.metrics[k])+'"></td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ $("fields").innerHTML='<div class="formline">'+table([["seen","检出数"],["total","标注通行数"]])+'</div><details id="telemetryedit"><summary>修改设备读数与工况</summary><div class="formline">'+table(fields.map(k=>[k,pack.fields[k].join(" / ")]))+'</div></details>';
+}
+function chatPanel(){
+ const last=ticket.turns.at(-1);
+ return '<section class="card"><h3>追问这张工单</h3><div class="prompts">'+["升级前呢？","还缺什么证据？","为什么不能签收？"].map(q=>'<button class="prompt" data-q="'+q+'">'+q+'</button>').join("")+'</div><form class="query" id="query"><input id="asktext" maxlength="280" aria-label="工单问题" placeholder="输入关于证据或验收的问题"><button class="quiet">发送</button></form>'+(last?'<div class="answer"><b>'+esc(last.question)+'</b>'+esc(last.answer)+'<div class="refs">'+esc(last.refs.join(" · "))+'</div></div>':'')+'</section>';
+}
+function scoreCard(){
+ const base=tally(scene.baseline), a=ticket.attempts.at(-1), val=a?.business||base;
+ const rows=[["报修",base.rate,"base"],...(a?[["复测",a.business.rate,""]]:[])];
+ return '<section class="card"><p class="over">现场验收指标</p><h3>标注通行检出率</h3><div class="spread"><strong class="stat">'+val.rate+'%</strong><span class="pill">目标 ≥ '+ticket.target+'%</span></div>'+rows.map(([l,v,c])=>'<div class="barrow"><span>'+l+'</span><div class="track '+c+'"><i style="width:'+v+'%"></i></div><span class="right">'+v+'%</span></div>').join("")+'<p class="muteline">'+(a?"最近复测":"报修基线")+' · '+val.seen+' / '+val.total+' 次人工标注通行</p></section>';
+}
+function evidenceCard(){
+ const e=ticket.evidence;
+ if(!e)return '<section class="card"><p class="over">原始标注</p><h3>报修时的两组记录</h3>'+scene.baseline.map(w=>'<div class="spread proof"><code>'+esc(w.id)+'</code><strong>'+w.seen+'/'+w.total+' 次</strong></div>').join("")+'</section>';
+ const checks=e.checks.filter(c=>e.supported_ids.length?e.supported_ids.includes(c.id):c.state==="need_samples");
+ return '<section class="card"><p class="over">证据 / '+esc(e.asset.row_id)+'</p><h3>手册与时序读数</h3><canvas id="graph" class="graph" aria-label="最近采样和指标值，明细见下方表格"></canvas>'+
+ checks.map(c=>'<details><summary>'+esc(c.id)+' · '+esc(c.title)+'</summary><blockquote>'+esc(c.quote)+'</blockquote>'+c.conditions.map(v=>'<div class="proof">'+esc(pack.fields[v.field][0])+' '+esc(v.op)+' '+v.value+' '+esc(pack.fields[v.field][1])+'</div>').join("")+'</details>').join("")+
+ '<details><summary>原始事件与读数（'+e.events.length+'）</summary>'+e.events.map(w=>'<p class="proof"><b>'+esc(w.id)+' · '+stamp(w.at)+'</b><br>'+Object.entries(w.metrics).map(([k,v])=>esc(pack.fields[k][0])+' '+v+esc(pack.fields[k][1])).join(' / ')+'</p>').join("")+'</details></section>';
+}
+function drawChart(){
+ const canvas=$("graph");if(!canvas)return;const e=ticket.evidence, field=key==="firmware"?"ir_duty_pct":"exposure_ms";
+ const data=e.events.map(w=>[stamp(w.at),w.metrics[field]]).filter(row=>Number.isFinite(row[1]));
+ const box=canvas.getBoundingClientRect(),w=Math.max(160,box.width),h=82,d=window.devicePixelRatio||1;canvas.width=w*d;canvas.height=h*d;
+ const ctx=canvas.getContext("2d");if(!ctx)return;ctx.scale(d,d);ctx.fillStyle="#edf4ed";ctx.fillRect(0,0,w,h);ctx.font="12px system-ui";ctx.fillStyle="#254b49";ctx.fillText(pack.fields[field].join(" / "),8,15);
+ const max=Math.max(1,...data.map(x=>x[1]))*1.2;
+ const pts=data.map(([time,v],i)=>({x:data.length===1?w/2:24+i*(w-54)/(data.length-1),y:59-v/max*30,time,v}));
+ ctx.lineWidth=2;ctx.strokeStyle="#237561";ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+ pts.forEach(p=>{ctx.fillStyle="#185e4d";ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();ctx.fillText(String(p.v),p.x+4,p.y-5);ctx.fillText(p.time,Math.max(4,p.x-14),75);});
+}
+function auditView(){
+ return hero()+'<div class="grid"><section class="card"><p class="over">事件记录 / REV '+ticket.revision+'</p><h3>从报修到验收</h3>'+(ticket.audit.length?'<ol class="timeline">'+ticket.audit.map(e=>'<li><strong>R'+e.rev+' · '+esc(e.note)+'</strong><div>'+esc(phases[e.from])+' → '+esc(phases[e.to])+'</div><div class="refs">'+esc(e.refs.join(" · "))+'</div></li>').join("")+'</ol>':'<p>开始调查后，每次工具查询、审批和复测都会留在这里。</p>')+'<div class="buttons">'+btn("导出 JSON","json","secondary")+btn("导出报告","markdown","quiet")+'</div></section><section class="card"><h3>Agent 工具轨迹</h3>'+ticket.turns.flatMap(t=>t.tools).map(o=>'<details><summary><code>'+esc(o.tool)+'</code></summary><p class="proof">参数 '+esc(JSON.stringify(o.args||{}))+'</p><div class="refs">'+esc((o.returned||[]).join(" · ")||"无返回记录")+'</div></details>').join("")+(ticket.turns.length?"":"<p class='sub'>完成调查后可展开调用参数和返回 ID。</p>")+'</section></div>';
+}
+function roleView(){
+ return '<section class="card"><p class="over">面试演示</p><h2>同一张工单，检验两种能力</h2><div class="sourcegrid"><article><h3>Agent 应用开发</h3><p>让助手解释为何不能跨固件借用旧采样。补采后展开工具轨迹，对照台账、采样 ID 和手册章节。</p>'+btn("打开升级工单","show-firmware","secondary")+'</article><article><h3>FDE / 现场交付</h3><p>选择双故障工单，只修队列，提交 19/20 的回执。即使业务指标达标，未恢复的曝光仍会触发退回。</p>'+btn("打开双故障工单","show-dual","secondary")+'</article></div><h3>岗位职责依据</h3><p><a href="https://careers.larksuite.com/campus/position/7644766035905136901/detail" target="_blank" rel="noreferrer">字节跳动 · TikTok Agent 应用开发实习</a>　工具、知识系统与 Agent 评测。</p><p><a href="https://www.shixiseng.com/intern/inn_yvkzbl36eudk" target="_blank" rel="noreferrer">深圳力维智联 · 智能体开发实习</a>　设备、时序、知识与检修工作流。</p><p><a href="https://www.shixiseng.com/intern/inn_lw4y1hilrgh9" target="_blank" rel="noreferrer">安永 · AI FDE/FDR 实习（历史 JD）</a>　人工审核、接口联调、现场演示和用户验收。</p><p class="muteline">公开版使用合成样本、确定性流程和 Python 引擎导出的诊断快照。可选 Kimi 调用在本地服务端运行。检出率表示这张演练工单的标注计数。</p></section>';
+}
+function download(content,name,type){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function markdown(r){
+ const out=["# "+r.device+" 现场验收单","","工单 "+r.ticket+" · "+phases[r.phase]+" · "+r.source,"",
+ "报修基线 "+r.baseline.seen+"/"+r.baseline.total+"，验收目标 ≥ "+r.target+"%，最少 "+r.minimum+" 次通行。",""];
+ if(r.evidence)out.push("## 诊断证据","",r.evidence.firmware+" · "+r.evidence.sections.join("、")+" · "+r.evidence.events.join("、"),"");
+ r.attempts.forEach((a,i)=>{out.push("## 第 "+(i+1)+" 次复测","",a.pass?"通过":"退回",...a.gates.map(g=>"- "+(g.pass?"通过":"未通过")+"　"+g.title+"　"+g.detail),"事件　"+a.windows.map(w=>w.id+" "+w.at).join(" / "),"");});
+ out.push("## 审计记录","",...r.audit.map(e=>"- R"+e.rev+"　"+e.note+"　"+e.refs.join("、")));return out.join("\n");
+}
+async function handle(el){
+ if(el.dataset.tab){tab=el.dataset.tab;render();return;}
+ if(el.dataset.scene){tab="desk";await choose(el.dataset.scene);return;}
+ if(el.dataset.q){await act("ask",{text:el.dataset.q});return;}
+ if(el.id==="new"){await choose(key,true);tab="desk";render();return;}
+ const action=el.dataset.do;if(!action)return;
+ if(action.startsWith("show-")){tab="desk";await choose(action.slice(5));return;}
+ if(action==="audit"){tab="audit";render();return;}
+ if(action==="json"||action==="markdown"){const r=receipt(ticket,scene);download(action==="json"?JSON.stringify(r,null,2):markdown(r),ticket.device+"-"+ticket.id.slice(0,8)+(action==="json"?".json":".md"),action==="json"?"application/json":"text/markdown;charset=utf-8");return;}
+ if(action==="revise"){selectedPlan="revise";render();return;}
+ if(action==="propose"){await act(action,{plan:$("plan").value,target:Number($("target").value)});return;}
+ if(action==="approve"||action==="sign"){await act(action,{confirm:true});return;}
+ if(action==="retest"){await act(action,draftBatch);return;}
+ await act(action);
+}
+async function run(fn){if(working)return;working=true;try{await fn();}catch(e){note(e.message||String(e));}finally{working=false;}}
+document.addEventListener("click",e=>{const el=e.target.closest("button");if(el&&el.type!=="submit"||el&&el.id!=="query"&&!el.closest("form"))run(()=>handle(el));});
+document.addEventListener("submit",e=>{if(e.target.id==="query"){e.preventDefault();const q=$("asktext").value.trim();if(q)run(()=>act("ask",{text:q}));}});
+document.addEventListener("change",e=>{if(e.target.id==="preset"){preset=e.target.value;draftBatch=presetBatch(ticket,scene,preset);renderFields();}});
+document.addEventListener("input",e=>{const el=e.target;if(!el.classList.contains("measure"))return;const w=draftBatch.windows[Number(el.dataset.w)],k=el.dataset.f;
+ if(k==="seen"||k==="total")w[k]=el.value===""?null:Number(el.value);else if(el.value==="")delete w.metrics[k];else w.metrics[k]=Number(el.value);});
+window.addEventListener("storage",e=>{if(!working&&ticket&&!serverMode&&e.key===namespace+"-"+ticket.id&&e.newValue){ticket=JSON.parse(e.newValue);draftBatch=null;render();}});
+run(()=>choose(key));
+</script></body></html>
