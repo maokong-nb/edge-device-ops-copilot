@@ -1,0 +1,317 @@
+{
+  "mode": "local",
+  "cases": 22,
+  "device_window_pairs": 22,
+  "positive": 9,
+  "bm25_top1_hits": 7,
+  "scoped_top1_hits": 8,
+  "positive_exact_sections": 9,
+  "exact_status_and_sections": 22,
+  "nonpositive": 13,
+  "nonpositive_with_unsupported_claim": 0,
+  "records": [
+    {
+      "case": "C01",
+      "device": "GZ-01",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "supported",
+      "actual": "supported",
+      "expected_sections": [
+        "IR1-4.2"
+      ],
+      "actual_sections": [
+        "IR1-4.2"
+      ],
+      "bm25_top1": "IR1-4.2",
+      "scoped_top1": "IR1-4.2",
+      "exact": true
+    },
+    {
+      "case": "C02",
+      "device": "GZ-02",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "supported",
+      "actual": "supported",
+      "expected_sections": [
+        "IR2-4.2"
+      ],
+      "actual_sections": [
+        "IR2-4.2"
+      ],
+      "bm25_top1": "IR2-4.2",
+      "scoped_top1": "IR2-4.2",
+      "exact": true
+    },
+    {
+      "case": "C03",
+      "device": "GZ-03",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "supported",
+      "actual": "supported",
+      "expected_sections": [
+        "CL1-3.1"
+      ],
+      "actual_sections": [
+        "CL1-3.1"
+      ],
+      "bm25_top1": "CL1-3.1",
+      "scoped_top1": "CL1-3.1",
+      "exact": true
+    },
+    {
+      "case": "C04",
+      "device": "GZ-04",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "conflicting",
+      "actual": "conflicting",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR1-4.2",
+      "scoped_top1": "IR1-4.2",
+      "exact": true
+    },
+    {
+      "case": "C05",
+      "device": "GZ-05",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "CL1-3.1",
+      "scoped_top1": "CL1-3.1",
+      "exact": true
+    },
+    {
+      "case": "C06",
+      "device": "GZ-06",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR2-4.2",
+      "scoped_top1": null,
+      "exact": true
+    },
+    {
+      "case": "C07",
+      "device": "GZ-07",
+      "at": "2026-11-20T22:04:00+08:00",
+      "expected": "supported",
+      "actual": "supported",
+      "expected_sections": [
+        "IR1-4.2"
+      ],
+      "actual_sections": [
+        "IR1-4.2"
+      ],
+      "bm25_top1": "IR2-4.2",
+      "scoped_top1": "IR1-4.2",
+      "exact": true
+    },
+    {
+      "case": "C08",
+      "device": "GZ-07",
+      "at": "2026-11-20T22:06:00+08:00",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR2-4.2",
+      "scoped_top1": "IR2-4.2",
+      "exact": true
+    },
+    {
+      "case": "C09",
+      "device": "GZ-07",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "supported",
+      "actual": "supported",
+      "expected_sections": [
+        "IR2-4.2"
+      ],
+      "actual_sections": [
+        "IR2-4.2"
+      ],
+      "bm25_top1": "IR2-4.2",
+      "scoped_top1": "IR2-4.2",
+      "exact": true
+    },
+    {
+      "case": "C10",
+      "device": "GZ-08",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "supported",
+      "actual": "supported",
+      "expected_sections": [
+        "EDGE-5.3"
+      ],
+      "actual_sections": [
+        "EDGE-5.3"
+      ],
+      "bm25_top1": "EDGE-5.3",
+      "scoped_top1": "EDGE-5.3",
+      "exact": true
+    },
+    {
+      "case": "C11",
+      "device": "GZ-08",
+      "at": "2026-11-20T22:18:00+08:00",
+      "expected": "multiple",
+      "actual": "multiple",
+      "expected_sections": [
+        "CL1-3.1",
+        "EDGE-5.3"
+      ],
+      "actual_sections": [
+        "CL1-3.1",
+        "EDGE-5.3"
+      ],
+      "bm25_top1": "EDGE-5.3",
+      "scoped_top1": "EDGE-5.3",
+      "exact": true
+    },
+    {
+      "case": "C12",
+      "device": "GZ-09",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR1-4.2",
+      "scoped_top1": "IR2-4.2",
+      "exact": true
+    },
+    {
+      "case": "C13",
+      "device": "GZ-10",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "no_match",
+      "actual": "no_match",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR1-4.2",
+      "scoped_top1": "IR1-4.2",
+      "exact": true
+    },
+    {
+      "case": "C14",
+      "device": "GZ-01",
+      "at": "2026-11-20T22:18:00+08:00",
+      "expected": "no_match",
+      "actual": "no_match",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR1-4.2",
+      "scoped_top1": "IR1-4.2",
+      "exact": true
+    },
+    {
+      "case": "C15",
+      "device": "GZ-01",
+      "at": "2026-11-20T21:54:00+08:00",
+      "expected": "no_match",
+      "actual": "no_match",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR2-4.2",
+      "scoped_top1": "IR1-4.2",
+      "exact": true
+    },
+    {
+      "case": "C16",
+      "device": "GZ-03",
+      "at": "2026-11-20T22:18:00+08:00",
+      "expected": "no_match",
+      "actual": "no_match",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "CL1-3.1",
+      "scoped_top1": "CL1-3.1",
+      "exact": true
+    },
+    {
+      "case": "C17",
+      "device": "GZ-05",
+      "at": "2026-11-20T21:53:00+08:00",
+      "expected": "supported",
+      "actual": "supported",
+      "expected_sections": [
+        "CL1-3.1"
+      ],
+      "actual_sections": [
+        "CL1-3.1"
+      ],
+      "bm25_top1": "CL1-3.1",
+      "scoped_top1": "CL1-3.1",
+      "exact": true
+    },
+    {
+      "case": "C18",
+      "device": "GZ-99",
+      "at": "2026-11-20T22:10:00+08:00",
+      "expected": "unknown_device",
+      "actual": "unknown_device",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR1-4.2",
+      "scoped_top1": null,
+      "exact": true
+    },
+    {
+      "case": "C19",
+      "device": "GZ-01",
+      "at": "2026-11-20T22:03:00+08:00",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR2-4.2",
+      "scoped_top1": "IR1-4.2",
+      "exact": true
+    },
+    {
+      "case": "C20",
+      "device": "GZ-07",
+      "at": "2026-11-20T22:05:00+08:00",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "IR2-4.2",
+      "scoped_top1": "IR2-4.2",
+      "exact": true
+    },
+    {
+      "case": "C21",
+      "device": "GZ-08",
+      "at": "2026-11-20T22:14:00+08:00",
+      "expected": "supported",
+      "actual": "supported",
+      "expected_sections": [
+        "EDGE-5.3"
+      ],
+      "actual_sections": [
+        "EDGE-5.3"
+      ],
+      "bm25_top1": "CL1-3.1",
+      "scoped_top1": "CL1-3.1",
+      "exact": true
+    },
+    {
+      "case": "C22",
+      "device": "GZ-03",
+      "at": "2026-11-20T22:14:00+08:00",
+      "expected": "conflicting",
+      "actual": "conflicting",
+      "expected_sections": [],
+      "actual_sections": [],
+      "bm25_top1": "CL1-3.1",
+      "scoped_top1": "CL1-3.1",
+      "exact": true
+    }
+  ],
+  "max_gap_seconds": 300
+}
