@@ -5,7 +5,7 @@ const namespace="edgeops-desk-v1-"+(serverMode?"service":"browser");
 const root=document.getElementById("workspace");
 let key=Object.hasOwn(pack.scenes,params.get("case"))?params.get("case"):"firmware", scene=pack.scenes[key], ticket;
 let tab=["audit","fit"].includes(location.hash.slice(1))?location.hash.slice(1):"desk";
-let working=false, preset="partial", selectedPlan="", draftBatch=null, noticeTimer;
+let working=false, preset="partial", selectedPlan="", draftBatch=null, noticeTimer, showCompare=false;
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const btn=(label,action,cls="primary")=>'<button type="button" class="'+cls+'" data-do="'+action+'">'+esc(label)+'</button>';
@@ -35,7 +35,7 @@ async function loadTicket(fresh=false){
  localPut(namespace+"-active-"+key,s.id);if(!serverMode)localPut(namespace+"-"+s.id,JSON.stringify(s));return s;
 }
 async function choose(k,fresh=false){
- key=k;scene=pack.scenes[k];preset="partial";selectedPlan="";draftBatch=null;ticket=await loadTicket(fresh);render();
+ key=k;scene=pack.scenes[k];showCompare=false;preset="partial";selectedPlan="";draftBatch=null;ticket=await loadTicket(fresh);render();
 }
 async function act(action,body={}){
  const cmd={id:id(),revision:ticket.revision,action,body};
@@ -72,11 +72,15 @@ function actionPanel(){
  if(p==="waiting")return '<p class="over">取证中 / '+esc(s.clock)+'</p><h3>刚升级，只有一条新读数</h3><p>'+esc(s.evidence.next_step)+'</p>'+btn("读取 "+scene.next_at+" 的新采样","collect");
  if(p==="diagnosed"||p==="draft"||p==="failed"&&selectedPlan==="revise"){
   if(p==="draft")return '<p class="over">人工审批</p><h3>'+esc(s.plan.label)+'</h3><p>'+esc(s.plan.task)+'</p><div class="verdict">签收约定 · 至少 '+s.minimum+' 次标注通行，检出率 ≥ '+s.target+'%，每条已定位线索都须复核。</div>'+btn("确认方案并进入复测","approve");
-  return '<p class="over">现场处置方案</p><h3>'+esc(s.evidence.title)+'</h3><p>'+esc(s.evidence.supported_ids.join("、"))+'。请选定现场检修范围和业务验收门槛。</p><div class="formline"><label>检修方案<select id="plan">'+scene.plans.map(o=>'<option value="'+o.id+'">'+esc(o.label)+'</option>').join("")+'</select></label><label>最低检出率 %<input id="target" type="number" min="50" max="100" value="'+s.target+'"></label></div>'+btn("提交方案","propose");
+  return '<p class="over">现场处置方案</p><h3>'+esc(s.evidence.title)+'</h3><p>'+esc(s.evidence.supported_ids.join("、"))+'。请选定现场检修范围和业务验收门槛。</p><div class="formline"><label>检修方案<select id="plan">'+scene.plans.map(o=>'<option value="'+o.id+'">'+esc(o.label)+'</option>').join("")+'</select></label><label>最低检出率 %<input id="target" '+(s.approvals.length?'readonly':'')+' type="number" min="50" max="100" value="'+s.target+'"></label></div>'+btn("提交方案","propose");
  }
  if(p==="closed")return '<p class="over">本次工单已签收</p><h3>交付记录已经生成</h3><p>工单保留诊断来源、每次复测的通过与退回原因，以及人工审批顺序。</p><div class="buttons">'+btn("下载验收报告","markdown")+btn("下载完整 JSON","json","secondary")+btn("查看调查记录","audit","quiet")+'</div>';
  if(p==="ready")return '<p class="over">等待现场签收</p><h3>本次复测的全部门槛已通过</h3>'+verdict(s.attempts.at(-1))+btn("确认签收","sign");
- return '<p class="over">现场复测 / 第 '+(s.attempts.length+1)+' 次</p><h3>'+(p==="failed"?"有验收项未通过，工单已退回":"录入两个窗口的复测结果")+'</h3>'+(p==="failed"?verdict(s.attempts.at(-1)):"")+'<label>模拟现场回执 <select id="preset">'+Object.entries(scene.retests).map(([k,v])=>'<option value="'+k+'" '+(k===preset?'selected':'')+'>'+esc(v.label)+'</option>').join("")+'</select></label><div id="fields"></div><div class="buttons">'+btn("核验本次复测","retest")+(p==="failed"?btn("修订方案","revise","quiet"):"")+'</div>';
+ return '<p class="over">现场复测 / 第 '+(s.attempts.length+1)+' 次</p><h3>'+(p==="failed"?"有验收项未通过，工单已退回":"录入两个窗口的复测结果")+'</h3>'+(p==="failed"?verdict(s.attempts.at(-1)):"")+'<label>模拟现场回执 <select id="preset">'+Object.entries(scene.retests).map(([k,v])=>'<option value="'+k+'" '+(k===preset?'selected':'')+'>'+esc(v.label)+'</option>').join("")+'</select></label><div id="fields"></div><div class="buttons">'+btn("核验本次复测","retest")+btn(showCompare?"收起对照":"对比两组回执","compare","secondary")+(p==="failed"?btn("修订方案","revise","quiet"):"")+'</div>'+(showCompare?comparison():'');
+}
+function comparison(){
+ const rows=compareReturns(ticket,scene),a=rows[0],b=rows[1];
+ return '<section class="compare"><h4>同一验收口径下的两组回执</h4><p class="muteline">两组都用 '+ticket.target+'% 门槛和两条新采样。试算不会登记为现场复测。</p><div class="tablewrap"><table><thead><tr><th>验收项</th><th>'+esc(a.label)+'</th><th>'+esc(b.label)+'</th></tr></thead><tbody>'+a.gates.map((g,i)=>'<tr><th>'+esc(g.title)+'</th>'+[g,b.gates[i]].map(v=>'<td class="'+(v.pass?'ok':'bad')+'">'+(v.pass?'通过':'退回')+'</td>').join('')+'</tr>').join('')+'<tr><th>检出数</th>'+rows.map(r=>'<td>'+r.business.seen+'/'+r.business.total+'</td>').join('')+'</tr></tbody></table></div></section>';
 }
 function verdict(a){return '<div class="verdict '+(a.pass?"":"bad")+'"><strong>'+a.business.seen+'/'+a.business.total+' 次检出 · '+a.business.rate+'%</strong><ul class="gates">'+a.gates.map(g=>'<li><span class="'+(g.pass?"ok":"bad")+'">'+(g.pass?"✓ ":"× ")+esc(g.title)+'</span> <small>'+esc(g.detail)+'</small></li>').join("")+'</ul></div>';}
 function renderFields(){
@@ -87,7 +91,7 @@ function renderFields(){
 }
 function chatPanel(){
  const last=ticket.turns.at(-1);
- return '<section class="card"><h3>追问这张工单</h3><div class="prompts">'+["升级前呢？","还缺什么证据？","为什么不能签收？"].map(q=>'<button class="prompt" data-q="'+q+'">'+q+'</button>').join("")+'</div><form class="query" id="query"><input id="asktext" maxlength="280" aria-label="工单问题" placeholder="输入关于证据或验收的问题"><button class="quiet">发送</button></form>'+(last?'<div class="answer"><b>'+esc(last.question)+'</b>'+esc(last.answer)+'<div class="refs">'+esc(last.refs.join(" · "))+'</div></div>':'')+'</section>';
+ return '<section class="card"><h3>追问这张工单</h3><div class="prompts">'+(ticket.attempts.length?["如果门槛改成100%呢？","为什么不能签收？","上次的方案呢？"]:["升级前呢？","还缺什么证据？","为什么不能签收？"]).map(q=>'<button class="prompt" data-q="'+q+'">'+q+'</button>').join("")+'</div><form class="query" id="query"><input id="asktext" maxlength="280" aria-label="工单问题" placeholder="输入关于证据或验收的问题"><button class="quiet">发送</button></form>'+(last?'<div class="answer"><span class="muteline">上次回答 · R'+esc(last.revision??"—")+' · '+esc(phases[last.phase]||"历史状态")+'</span><b>'+esc(last.question)+'</b>'+esc(last.answer)+'<div class="refs">'+esc(last.refs.join(" · "))+'</div></div>':'')+'</section>';
 }
 function scoreCard(){
  const base=tally(scene.baseline), a=ticket.attempts.at(-1), val=a?.business||base;
@@ -134,6 +138,7 @@ async function handle(el){
  if(el.dataset.q){await act("ask",{text:el.dataset.q});return;}
  if(el.id==="new"){await choose(key,true);tab="desk";render();return;}
  const action=el.dataset.do;if(!action)return;
+ if(action==="compare"){showCompare=!showCompare;render();return;}
  if(action.startsWith("show-")){tab="desk";await choose(action.slice(5));return;}
  if(action==="audit"){tab="audit";render();return;}
  if(action==="json"||action==="markdown"){const r=receipt(ticket,scene);download(action==="json"?JSON.stringify(r,null,2):markdown(r),ticket.device+"-"+ticket.id.slice(0,8)+(action==="json"?".json":".md"),action==="json"?"application/json":"text/markdown;charset=utf-8");return;}
@@ -144,7 +149,7 @@ async function handle(el){
  await act(action);
 }
 async function run(fn){if(working)return;working=true;try{await fn();}catch(e){note(e.message||String(e));}finally{working=false;}}
-document.addEventListener("click",e=>{const el=e.target.closest("button");if(el&&el.type!=="submit"||el&&el.id!=="query"&&!el.closest("form"))run(()=>handle(el));});
+document.addEventListener("click",e=>{const el=e.target.closest("button");if(el&&!el.closest("form"))run(()=>handle(el));});
 document.addEventListener("submit",e=>{if(e.target.id==="query"){e.preventDefault();const q=$("asktext").value.trim();if(q)run(()=>act("ask",{text:q}));}});
 document.addEventListener("change",e=>{if(e.target.id==="preset"){preset=e.target.value;draftBatch=presetBatch(ticket,scene,preset);renderFields();}});
 document.addEventListener("input",e=>{const el=e.target;if(!el.classList.contains("measure"))return;const w=draftBatch.windows[Number(el.dataset.w)],k=el.dataset.f;

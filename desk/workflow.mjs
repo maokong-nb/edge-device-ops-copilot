@@ -22,7 +22,7 @@ function tally(windows) {
 }
 function ids(result) { return result?.events?.map(e=>e.id) || []; }
 function makeTurn(s, question, answer, tools, refs=[]) {
-  s.turns.push({question,answer,tools,refs:[...new Set(refs)]});
+  s.turns.push({revision:s.revision+1,phase:s.phase,question,answer,tools,refs:[...new Set(refs)]});
 }
 function observe(s,scene,clock,resolved) {
   const r=resolved || scene.snapshots[clock];
@@ -96,34 +96,87 @@ export function assess(s,scene,batch) {
   return {device:batch.device,firmware:batch.firmware,windows:structuredClone(windows),business,gates,
     pass:gates.every(g=>g.pass),approval:s.approvals.at(-1)?.revision??null};
 }
-function followup(s,scene,question) {
+export function compareReturns(s,scene) {
+  requireState(s.evidence?.supported_ids.length && s.approvals.length,"先审批现场方案，再比较两组复测。");
+  return Object.entries(scene.retests).map(([key,item])=>{
+    const a=assess(s,scene,presetBatch(s,scene,key));
+    return {key,label:item.label,business:a.business,pass:a.pass,gates:a.gates};
+  });
+}
+function localRoute(q) {
+  const goal=q.match(/(?:如果|假设|改成|改为|调到|调成|提高到|降到|换成|目标)\D{0,8}(100|[5-9]\d)\s*[%％]/);
+  const ref=q.match(/(?:E\d{2}-\d{4}|IR[12]-4\.2|CL1-3\.1|EDGE-5\.3)/i);
+  if(goal)return {tool:"simulate_target",args:{target:Number(goal[1])}};
+  if(ref)return {tool:"inspect_reference",args:{ref:ref[0].toUpperCase()}};
+  for(const [tool,pattern] of [
+    ["compare_returns",/只修|两种回执|比较回执|残余/],
+    ["read_acceptance",/签收|验收|门槛|复测|关闭|通过|达标/],
+    ["compare_as_of",/旧|升级前|对比|之前/],
+    ["read_work_order",/工单|做到哪|进度|上一|上次|方案/],
+    ["read_evidence",/证据|依据|哪条|手册|样本|采样|为什么|漏检|假设|拖影|掉帧|缺什么/]
+  ])if(pattern.test(q))return {tool,args:{}};
+  return {tool:"clarify_intent",args:{}};
+}
+function followup(s,scene,question,choice) {
   requireState(typeof question==="string"&&question.trim()&&question.length<=280,"问题限 1–280 字。");
   const q=question.trim(),e=s.evidence,refs=e?[...e.supported_ids,...ids(e)]:[];
   let answer,tool,found=[];
-  if (/签收|验收|门槛|复测|关闭|通过|达标/.test(q)) {
+  const route=choice||localRoute(q);
+  if (route.tool==="simulate_target") {
+    const goal=route.args.target, a=s.attempts.at(-1);
+    requireState(validNumber(goal,50,100,true),"假设目标须在 50–100% 之间。");
+    if(a){
+      const min=Math.ceil(a.business.total*goal/100),short=Math.max(0,min-a.business.seen);
+      const other=a.gates.filter(g=>g.key!=="recall"&&!g.pass);
+      answer="保持同一批 "+a.business.total+" 次通行，假设门槛为 "+goal+"%，至少需要 "+min+" 次检出。已检出 "+a.business.seen+" 次，差 "+short+" 次。"+(other.length?"仍未通过："+other.map(g=>g.title).join("、")+"。":"其余复测项均通过。")+"已审批门槛仍为 "+s.target+"%。";
+      found=a.windows.map(w=>w.id);
+    }else answer="按最低 "+s.minimum+" 次标注、假设门槛 "+goal+"%，至少需 "+Math.ceil(s.minimum*goal/100)+" 次检出。已登记门槛仍为 "+s.target+"%。";
+    tool="simulate_target";
+  } else if(route.tool==="inspect_reference") {
+    const ref=route.args.ref;requireState(typeof ref==="string" && /^[A-Z0-9.-]{1,32}$/.test(ref),"无效的引用编号。");
+    const snapshots=e?[e,scene.snapshots[scene.previous_at]]:[];
+    const event=snapshots.flatMap(o=>o.events).find(w=>w.id===ref);
+    const check=snapshots.flatMap(o=>o.checks).find(c=>c.id===ref);
+    answer=event?event.id+"（"+event.at+"）测点："+Object.entries(event.metrics).map(([k,v])=>k+"="+v).join("，")+"。":check?check.id+" 原文：“"+check.quote+"”":"在当前与历史对照时窗中没有查到 "+ref+"。";
+    found=event||check?[ref]:[];tool="inspect_reference";
+  } else if (route.tool==="compare_returns") {
+    if(s.approvals.length){
+      const rows=compareReturns(s,scene);
+      answer=rows.map(r=>r.label+"，"+r.business.seen+"/"+r.business.total+"，"+(r.pass?"各项通过":"退回："+r.gates.filter(g=>!g.pass).map(g=>g.title).join("、"))).join("。")+"。这是对照试算，正式工单仍为"+phases[s.phase]+"。";
+    }else answer="先审批检修方案，然后可以在相同验收口径下比较两组回执。";
+    tool="compare_returns";
+  } else if (route.tool==="read_acceptance") {
     const a=s.attempts.at(-1);
     const failed=a?.gates.filter(g=>!g.pass).map(g=>g.title+" "+g.detail);
     answer=a ? (failed.length?"当前工单未达标。"+failed.join("；"):"该次复测所有门槛均已通过。")+" 人工签收状态为"+phases[s.phase]+"。"
       :"验收约定要求两条新记录、同设备和固件、同照度、原线索恢复，且至少 "+s.minimum+" 次通行、检出率达到 "+s.target+"%。当前为"+phases[s.phase]+"。";
     tool="read_acceptance";found=a?.windows.map(w=>w.id)||[];
-  } else if (/旧|升级前|对比|之前/.test(q)) {
+  } else if (route.tool==="compare_as_of") {
     const old=scene.snapshots[scene.previous_at];
     answer=scene.previous_at+" 的固件为 "+old.asset.firmware+"，支持 "+(old.supported_ids.join("、")||"无")+"。当前 "+s.clock+" 的固件为 "+(e?.asset?.firmware||scene.snapshots[s.clock].asset.firmware)+"。每次判断单独使用当时生效的台账与采样。";
     tool="compare_as_of";found=[old.asset.row_id,...old.supported_ids,...ids(old),...refs];
-  } else if (/工单|做到哪|进度|上一|上次|方案/.test(q)) {
+  } else if (route.tool==="read_work_order") {
     answer="工单 "+s.device+" 现为"+phases[s.phase]+"。"+(s.plan?"最近方案为“"+s.plan.label+"”。":"尚未提交方案。")+"已登记 "+s.attempts.length+" 次复测。";
     tool="read_work_order";found=[s.id];
-  } else if (/证据|依据|哪条|手册|样本|采样|为什么|漏检|假设|拖影|掉帧|缺什么/.test(q)) {
+  } else if (route.tool==="read_evidence") {
     answer=e?e.title+"。"+e.next_step+" "+(e.supported_ids.length?"当前得到支持的章节为 "+e.supported_ids.join("、")+"。":"该时窗有 "+e.events.length+" 条采样。"):"请先调查，在工单中取得带时刻的台账、采样和手册。";
     tool="read_evidence";found=refs;
   } else {
+    requireState(route.tool==="clarify_intent","只允许查询当前工单，无法执行该工具。");
     answer="可以追问该设备的证据、升级前对照、工单进度或签收门槛。";tool="clarify_intent";
   }
-  makeTurn(s,q,answer,[{tool,args:{device:s.device},returned:found}],found);
+  makeTurn(s,q,answer,[{tool,args:{...route.args,device:s.device},returned:found}],found);
+  s.turns.at(-1).router=choice?"kimi":"local";
+  if(choice?.usage)s.turns.at(-1).usage=choice.usage;
 }
 export function transition(current,command,scene,resolved=null) {
   requireState(command && typeof command.id==="string" && /^[A-Za-z0-9_-]{1,80}$/.test(command.id),"命令缺少有效请求标识。");
-  const body=command.body??{},fingerprint=JSON.stringify([command.action,body]);
+  const body=command.body??{};
+  requireState(typeof body==="object" && !Array.isArray(body),"命令参数须为对象。");
+  const fingerprint=JSON.stringify([command.action,body],function(key,value){
+    return value && typeof value==="object" && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(name=>[name,value[name]])) : value;
+  });
   const duplicate=current.requests.find(x=>x.id===command.id);
   if (duplicate) {
     if (duplicate.fingerprint!==fingerprint) throw new DeskError("相同请求编号携带不同内容。",409);
@@ -141,10 +194,11 @@ export function transition(current,command,scene,resolved=null) {
       atPhase("waiting");requireState(scene.next_at && scene.next_at!==s.clock,"没有更多演示采样。");
       observe(s,scene,scene.next_at,resolved);note="取得后续独立采样，重新判断";refs=s.turns.at(-1).refs;break;
     case "ask":
-      followup(s,scene,body.text);note="回答工单内的追问";refs=s.turns.at(-1).refs;break;
+      followup(s,scene,body.text,resolved);note="回答工单内的追问";refs=s.turns.at(-1).refs;break;
     case "propose": {
       atPhase("diagnosed","draft","failed");const p=scene.plans.find(o=>o.id===body.plan);
       requireState(p,"请选择可用检修方案。");requireState(validNumber(body.target,50,100,true),"验收目标须为 50–100 的整数。");
+      requireState(!s.approvals.length || body.target===s.target,"首次审批后验收目标已锁定；假设门槛可在追问中试算。");
       s.plan=structuredClone(p);s.target=body.target;s.phase="draft";note="提交方案 · "+p.label+" · 目标 "+s.target+"%";refs=p.covers;break;
     }
     case "approve":

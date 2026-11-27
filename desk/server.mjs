@@ -42,6 +42,13 @@ async function command(id,cmd){
    if(!evidence.asset||evidence.status==="incomplete")throw new DeskError("模型未取齐证据，本次操作未登记。",502);
    next=transition(curr,cmd,scene,evidence);
  }
+ if(kimi && cmd.action==="ask"){
+   const call=py(python,["-m","edgeops.desk_route"],{cwd:root,encoding:"utf8",timeout:60000,maxBuffer:16000});
+   call.child.stdin.end(JSON.stringify({device:curr.device,phase:curr.phase,question:cmd.body.text,
+     previous:curr.turns.slice(-3).map(t=>({question:t.question,answer:t.answer})),target:curr.target}));
+   const {stdout}=await call.catch(()=>{throw new DeskError("模型未返回受支持的只读工具，本次追问未登记。",502);});
+   next=transition(curr,cmd,scene,JSON.parse(stdout));
+ }
  const changed=replace.run(next.revision,JSON.stringify(next),id,curr.revision);
  if(!changed.changes){
    const latest=get(id);if(latest.requests.some(r=>r.id===cmd.id))return transition(latest,cmd,scene);

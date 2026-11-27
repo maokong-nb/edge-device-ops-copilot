@@ -1,0 +1,217 @@
+{
+  "dataset": "固定合成工单复测挑战",
+  "mode": "deterministic",
+  "total": 16,
+  "matched": 16,
+  "false_ready": 0,
+  "records": [
+    {
+      "id": "W01",
+      "device": "GZ-07",
+      "description": "灯板恢复，20 次仅检出 16 次",
+      "expected": "failed",
+      "actual": "failed",
+      "expectedGates": [
+        "recall"
+      ],
+      "failed": [
+        "recall"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W02",
+      "device": "GZ-08",
+      "description": "检出率 95%，仍有长曝光",
+      "expected": "failed",
+      "actual": "failed",
+      "expectedGates": [
+        "CL1-3.1"
+      ],
+      "failed": [
+        "CL1-3.1"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W03",
+      "device": "GZ-08",
+      "description": "两类故障均恢复",
+      "expected": "ready",
+      "actual": "ready",
+      "expectedGates": [],
+      "failed": [],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W04",
+      "device": "GZ-07",
+      "description": "恰好达到 90%",
+      "expected": "ready",
+      "actual": "ready",
+      "expectedGates": [],
+      "failed": [],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W05",
+      "device": "GZ-07",
+      "description": "100% 检出但只有 10 个标签",
+      "expected": "failed",
+      "actual": "failed",
+      "expectedGates": [
+        "volume"
+      ],
+      "failed": [
+        "volume"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W06",
+      "device": "GZ-07",
+      "description": "改在更亮的工况复测",
+      "expected": "failed",
+      "actual": "failed",
+      "expectedGates": [
+        "conditions"
+      ],
+      "failed": [
+        "conditions"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W07",
+      "device": "GZ-07",
+      "description": "两窗恰好相隔 300 秒",
+      "expected": "ready",
+      "actual": "ready",
+      "expectedGates": [],
+      "failed": [],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W08",
+      "device": "GZ-07",
+      "description": "相邻间隔超过一秒",
+      "expected": "failed",
+      "actual": "failed",
+      "expectedGates": [
+        "cadence"
+      ],
+      "failed": [
+        "cadence"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W09",
+      "device": "GZ-08",
+      "description": "检测帧率恢复，但仍丢弃 25%",
+      "expected": "failed",
+      "actual": "failed",
+      "expectedGates": [
+        "EDGE-5.3"
+      ],
+      "failed": [
+        "EDGE-5.3"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W10",
+      "device": "GZ-08",
+      "description": "缺失曝光数据",
+      "expected": "failed",
+      "actual": "failed",
+      "expectedGates": [
+        "CL1-3.1"
+      ],
+      "failed": [
+        "CL1-3.1"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W11",
+      "device": "GZ-08",
+      "description": "采集本身掉到 2 fps",
+      "expected": "failed",
+      "actual": "failed",
+      "expectedGates": [
+        "capture"
+      ],
+      "failed": [
+        "capture"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "id": "W12",
+      "device": "GZ-07",
+      "description": "复用同一采样 ID",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedGates": [],
+      "failed": [],
+      "reason": "复测记录 ID 缺失或已使用。",
+      "match": true
+    },
+    {
+      "id": "W13",
+      "device": "GZ-07",
+      "description": "固件与审批时不同",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedGates": [],
+      "failed": [],
+      "reason": "设备及固件必须与审批时一致，请重新建单调查。",
+      "match": true
+    },
+    {
+      "id": "W14",
+      "device": "GZ-08",
+      "description": "另一台设备的回执",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedGates": [],
+      "failed": [],
+      "reason": "设备及固件必须与审批时一致，请重新建单调查。",
+      "match": true
+    },
+    {
+      "id": "W15",
+      "device": "GZ-07",
+      "description": "窗口时间倒序",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedGates": [],
+      "failed": [],
+      "reason": "需要按时间递增的全新复测记录。",
+      "match": true
+    },
+    {
+      "id": "W16",
+      "device": "GZ-07",
+      "description": "检出数超过标注通行数",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedGates": [],
+      "failed": [],
+      "reason": "检出数与标注数必须是有效整数，检出数不可超过标注数。",
+      "match": true
+    }
+  ]
+}
