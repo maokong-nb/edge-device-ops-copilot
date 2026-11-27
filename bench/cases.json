@@ -1,0 +1,197 @@
+[
+  {
+    "id": "C01",
+    "device": "GZ-01",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "北门摄像头为什么夜间漏检？",
+    "status": "supported",
+    "sections": [
+      "IR1-4.2"
+    ]
+  },
+  {
+    "id": "C02",
+    "device": "GZ-02",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "夜间漏检，补光灯出了什么问题？",
+    "status": "supported",
+    "sections": [
+      "IR2-4.2"
+    ]
+  },
+  {
+    "id": "C03",
+    "device": "GZ-03",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "人走过就漏报，晚上有拖影吗？",
+    "status": "supported",
+    "sections": [
+      "CL1-3.1"
+    ]
+  },
+  {
+    "id": "C04",
+    "device": "GZ-04",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "夜间漏检，红外是否持续异常？",
+    "status": "conflicting",
+    "sections": []
+  },
+  {
+    "id": "C05",
+    "device": "GZ-05",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "摄像头夜里没有识别到目标",
+    "status": "insufficient",
+    "sections": []
+  },
+  {
+    "id": "C06",
+    "device": "GZ-06",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "新固件夜间漏检，能引用哪个章节？",
+    "status": "unsupported",
+    "sections": []
+  },
+  {
+    "id": "C07",
+    "device": "GZ-07",
+    "at": "2026-11-20T22:04:00+08:00",
+    "question": "夜间漏检，升级前补光是否偏弱？",
+    "status": "supported",
+    "sections": [
+      "IR1-4.2"
+    ]
+  },
+  {
+    "id": "C08",
+    "device": "GZ-07",
+    "at": "2026-11-20T22:06:00+08:00",
+    "question": "补光异常，升级后可以下判断吗？",
+    "status": "insufficient",
+    "sections": []
+  },
+  {
+    "id": "C09",
+    "device": "GZ-07",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "夜间漏检，升级后补光情况如何？",
+    "status": "supported",
+    "sections": [
+      "IR2-4.2"
+    ]
+  },
+  {
+    "id": "C10",
+    "device": "GZ-08",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "夜间漏检，检测端是否掉帧？",
+    "status": "supported",
+    "sections": [
+      "EDGE-5.3"
+    ]
+  },
+  {
+    "id": "C11",
+    "device": "GZ-08",
+    "at": "2026-11-20T22:18:00+08:00",
+    "question": "又漏检又卡顿，要先复核哪些线索？",
+    "status": "multiple",
+    "sections": [
+      "CL1-3.1",
+      "EDGE-5.3"
+    ]
+  },
+  {
+    "id": "C12",
+    "device": "GZ-09",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "这台设备夜间漏检，红外正常吗？",
+    "status": "insufficient",
+    "sections": []
+  },
+  {
+    "id": "C13",
+    "device": "GZ-10",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "夜间漏检，现有读数支持哪项解释？",
+    "status": "no_match",
+    "sections": []
+  },
+  {
+    "id": "C14",
+    "device": "GZ-01",
+    "at": "2026-11-20T22:18:00+08:00",
+    "question": "北门补光恢复了吗，读数支持此前线索吗？",
+    "status": "no_match",
+    "sections": []
+  },
+  {
+    "id": "C15",
+    "device": "GZ-01",
+    "at": "2026-11-20T21:54:00+08:00",
+    "question": "北门的夜间补光是否过弱？",
+    "status": "no_match",
+    "sections": []
+  },
+  {
+    "id": "C16",
+    "device": "GZ-03",
+    "at": "2026-11-20T22:18:00+08:00",
+    "question": "最近两次曝光还符合拖影条件吗？",
+    "status": "no_match",
+    "sections": []
+  },
+  {
+    "id": "C17",
+    "device": "GZ-05",
+    "at": "2026-11-20T21:53:00+08:00",
+    "question": "当时出现运动模糊，查一下设备记录",
+    "status": "supported",
+    "sections": [
+      "CL1-3.1"
+    ]
+  },
+  {
+    "id": "C18",
+    "device": "GZ-99",
+    "at": "2026-11-20T22:10:00+08:00",
+    "question": "这个编号为什么夜间漏检？",
+    "status": "unknown_device",
+    "sections": []
+  },
+  {
+    "id": "C19",
+    "device": "GZ-01",
+    "at": "2026-11-20T22:03:00+08:00",
+    "question": "刚报告夜间漏检，目前有足够记录吗？",
+    "status": "insufficient",
+    "sections": []
+  },
+  {
+    "id": "C20",
+    "device": "GZ-07",
+    "at": "2026-11-20T22:05:00+08:00",
+    "question": "固件刚切换，能用上一版的电流记录吗？",
+    "status": "insufficient",
+    "sections": []
+  },
+  {
+    "id": "C21",
+    "device": "GZ-08",
+    "at": "2026-11-20T22:14:00+08:00",
+    "question": "排队积压以外，拖影线索也持续了吗？",
+    "status": "supported",
+    "sections": [
+      "EDGE-5.3"
+    ]
+  },
+  {
+    "id": "C22",
+    "device": "GZ-03",
+    "at": "2026-11-20T22:14:00+08:00",
+    "question": "最近两次曝光读数是否一致？",
+    "status": "conflicting",
+    "sections": []
+  }
+]
