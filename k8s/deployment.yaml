@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-device-ops-copilot
+  labels:
+    app: edge-device-ops-copilot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: edge-device-ops-copilot
+  template:
+    metadata:
+      labels:
+        app: edge-device-ops-copilot
+    spec:
+      containers:
+        - name: app
+          image: edge-device-ops-copilot:latest
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: edge-device-ops-copilot-svc
+spec:
+  selector:
+    app: edge-device-ops-copilot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: ClusterIP
